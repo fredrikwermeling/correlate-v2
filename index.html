@@ -2606,6 +2606,21 @@
             #cellLineBrowserModal { padding: 0 !important; align-items: stretch !important; }
             /* The banner takes the title's place; at header height for a phone. */
             #cellLineBrowserModal .modal-header img { height: 28px !important; }
+            /* Header buttons keep to one line; the banner gives way instead. */
+            #cellLineBrowserModal .modal-header .btn { white-space: nowrap !important; padding: 6px 10px !important; min-height: 36px !important; flex: 0 0 auto !important; }
+            #cellLineBrowserModal .modal-header img { flex: 0 1 auto !important; max-width: 100% !important; }
+            #cellLineBrowserModal .modal-header img + div { padding-left: 10px !important; flex: 0 0 auto !important; }
+            /* The step label sits above its controls, which then get the full
+               width; a filter and its grid button share one full line. */
+            #cellLineBrowserModal .clb-row { flex-direction: column !important; gap: 4px !important; padding: 8px 12px !important; }
+            #cellLineBrowserModal .clb-row-label { flex: 0 0 auto !important; padding-top: 0 !important; }
+            #cellLineBrowserModal .clb-row-items { width: 100% !important; }
+            #cellLineBrowserModal div.clb-pair { display: flex !important; flex: 1 1 100% !important; width: 100% !important; }
+            #cellLineBrowserModal div.clb-pair > .clb-anchor,
+            #cellLineBrowserModal div.clb-pair > .select-proxy,
+            #cellLineBrowserModal div.clb-pair > select { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; }
+            #cellLineBrowserModal div.clb-pair > .clb-anchor input { width: 100% !important; box-sizing: border-box !important; }
+            #cellLineBrowserModal .clb-row-items > input[type="text"] { flex: 1 1 100% !important; box-sizing: border-box !important; }
             #cellLineBrowserModal > div { max-width: 100% !important; height: 100% !important; max-height: 100% !important; margin-top: 0 !important; border-radius: 0 !important; }
             .clb-list { grid-auto-flow: row !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: none !important; }
             .clb-content { flex-direction: column !important; }
@@ -3107,6 +3122,10 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.92.36 (2026-11-30)</strong></p>
+                <ul>
+                  <li>Cell Line Browser on a phone: the step labels sit above their controls, so every filter uses the full width; the Functional loss filter lines up with the other gene filters; the Viral RNA button stays on one line, clear of the banner.</li>
+                </ul>
                 <p><strong>v.92.35 (2026-11-30)</strong></p>
                 <ul>
                   <li>Viral RNA overview: shorter, clearer explanation of the levels and of why 719 of the 1,208 cell lines were checked. Click a virus or a count to list those cell lines in the Cell Line Browser. The "only listed cell lines" box shows only when the browser list is narrowed.</li>
@@ -9290,7 +9309,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.35</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.36</a>
         </span>
     </div>
 
@@ -12721,7 +12740,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_35"></script>
+    <script src="app.js?v=v92_36"></script>
     <script src="tour.js?v=v92_28"></script>
 </body>
 </html>
