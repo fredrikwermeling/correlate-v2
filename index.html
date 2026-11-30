@@ -420,6 +420,8 @@
             white-space: nowrap;
         }
 
+        .select-proxy-label.is-prompt { color: #9ca3af; }
+
         .select-proxy-caret {
             color: var(--gray-500);
             flex: none;
@@ -3122,6 +3124,10 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.92.38 (2026-11-30)</strong></p>
+                <ul>
+                  <li>Menus that show a prompt such as "Functional loss..." now show it in gray until a choice is made, like the placeholder of a text box.</li>
+                </ul>
                 <p><strong>v.92.37 (2026-11-30)</strong></p>
                 <ul>
                   <li>Cell Line Browser on a phone: the Viral RNA overview button is hidden.</li>
@@ -9313,7 +9319,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.37</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.38</a>
         </span>
     </div>
 
@@ -12744,7 +12750,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_37"></script>
+    <script src="app.js?v=v92_38"></script>
     <script src="tour.js?v=v92_28"></script>
 </body>
 </html>
