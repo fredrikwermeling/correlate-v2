@@ -143,7 +143,8 @@ def main():
 
     recs = list(parse_cellosaurus(CELLO, set(by_rrid)))
     print(len(recs), 'Cellosaurus records for', len(by_rrid), 'RRIDs')
-    queries = {rec['ac']: build_query(name_variants(rec['id'], rec['sy'])) for rec in recs}
+    variants = {rec['ac']: name_variants(rec['id'], rec['sy']) for rec in recs}
+    queries = {ac: build_query(v) for ac, v in variants.items()}
     todo = sorted({q for q in queries.values() if q and cache.get(q) is None})
     if '--offline' in sys.argv:   # rebuild the JSON from the cache only
         todo = []
@@ -166,6 +167,8 @@ def main():
         pubs = None if unclear else cache.get(queries[rec['ac']])
         for mid in by_rrid[rec['ac']]:
             out[mid] = {'pubs': pubs, 'dist': dist}
+            if pubs is not None:
+                out[mid]['names'] = variants[rec['ac']]   # the spellings searched
             if unclear:
                 out[mid]['amb'] = 1
     json.dump(cache, open(CACHE, 'w'))
