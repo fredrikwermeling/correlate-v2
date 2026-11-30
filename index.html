@@ -1965,7 +1965,14 @@
         .wiki-pw-lbl-in { display: inline; margin: 0 6px 0 0; }
         .wiki-pw-quiet { margin-top: 4px; font-size: 11px; }
         .wiki-pw-quiet a { color: #4c782e; text-decoration: none; }
-        .wiki-pw-quiet-list { margin-top: 6px; }
+        .wiki-pw-quiet-list { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: flex-start; }
+        .wiki-pw-quiet { margin-top: 10px; padding: 7px 10px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; }
+        .wiki-pw-quiet-h { font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #9ca3af; }
+        .wiki-pw-quiet-list .wiki-pw-quiet-item { margin: 0; }
+        .wiki-pw-quiet-d > summary { cursor: pointer; color: #6b7280; font-size: 10px; padding: 1px 8px; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; list-style-position: inside; }
+        .wiki-pw-quiet-d[open] { flex: 1 1 100%; }
+        .wiki-pw-quiet-d[open] > summary { display: inline-block; color: #374151; }
+        .wiki-pw-quiet-body { margin: 2px 0 6px 4px; }
         .wiki-pw-quiet-item {
             display: inline-block; font-size: 10px; color: #6b7280;
             border: 1px solid #e5e7eb; border-radius: 9px;
@@ -3143,6 +3150,10 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.92.42 (2026-11-30)</strong></p>
+                <ul>
+                  <li>Cell line Wiki, pathways that may have contributed to transformation: only altered pathways get a card. The pathways with no alteration are one compact gray list under them; one with a CRISPR readout opens on a click.</li>
+                </ul>
                 <p><strong>v.92.41 (2026-11-30)</strong></p>
                 <ul>
                   <li>Cell line Wiki: the literature use line is reworded, the paper count first and how it was counted after it.</li>
@@ -9353,7 +9364,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.41</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.42</a>
         </span>
     </div>
 
@@ -12789,7 +12800,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_41"></script>
+    <script src="app.js?v=v92_42"></script>
     <script src="tour.js?v=v92_28"></script>
 </body>
 </html>
