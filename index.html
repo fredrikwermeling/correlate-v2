@@ -1797,6 +1797,12 @@
            complexes, pathways): a divider and a heading the data below hangs from. */
         .gb-scope .gb-part { font-size:14px; font-weight:700; color:#3f6b25; margin:20px 0 6px; padding-top:12px; border-top:1px solid #e5e7eb; }
         .gb-scope .gb-part.gb-part-first { margin-top:6px; padding-top:0; border-top:none; }
+        /* The two halves of the Related genes card. */
+        .gb-scope .gb-band { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin:22px -14px 10px; padding:7px 14px; background:#f3faee; border-top:1px solid #dcebd2; border-bottom:1px solid #dcebd2; }
+        .gb-scope .gb-card-body > .gb-band:first-child { margin-top:-12px; border-top:none; }
+        .gb-scope .gb-band-n { flex:0 0 auto; width:18px; height:18px; border-radius:50%; background:#5d9239; color:#fff; font-size:11px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; }
+        .gb-scope .gb-band-t { font-size:13px; font-weight:700; color:#3f6b25; }
+        .gb-scope .gb-band-ctl { margin-left:auto; display:inline-flex; flex-wrap:wrap; align-items:center; gap:5px; }
         .gb-scope .gb-part > .gb-m { font-size:11px; font-weight:400; }
         .gb-scope .gb-loading, .gb-scope .gb-empty { font-size:11px; color:#9ca3af; padding:4px 0; }
         .gb-scope .gb-empty { font-size:12px; color:#6b7280; }
@@ -3137,6 +3143,12 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.92.40 (2026-11-30)</strong></p>
+                <ul>
+                  <li>Gene Browser, Related genes: the card is split into two numbered parts, "Found in the data" (co-dependencies, co-expression) and "Known biology" (protein complexes, pathways). The switch for the number shown on each gene now sits in the heading of the part it controls.</li>
+                  <li>The co-dependency figure shows only the co-dependent genes of the table beside it, and marks a known partner with the same tag as the table. A gene in a named complex with the gene (EBI Complex Portal) is now tagged "complex".</li>
+                  <li>"Copy link" is on every popout that has an address: the Cell Line Browser, the viral RNA overview, and beside "New tab" on the gene effect, correlation, correlation analysis and comparison popouts.</li>
+                </ul>
                 <p><strong>v.92.39 (2026-11-30)</strong></p>
                 <ul>
                   <li>Gene Browser, cell line Wiki and Cancer type Wiki: a menu of the page's sections sits under the title. Click a section to scroll to it; the section in view is marked.</li>
@@ -9337,7 +9349,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.39</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.40</a>
         </span>
     </div>
 
@@ -11973,6 +11985,7 @@
           </div>
           <div class="pop-head-btns" style="display:flex; align-items:center; gap:8px;">
             <button onclick="app.screenshotPopout('virBody','correlate_viral_rna')" class="btn btn-outline btn-sm mobile-hide" style="font-size:11px; padding:4px 10px;" title="Save the panel as an image">Export image...</button>
+            <button onclick="app.copyPopoutLink()" class="btn btn-outline btn-sm mobile-hide" style="font-size:11px; padding:4px 10px;" title="Copy a web address that opens this page directly">Copy link</button>
             <button id="virCloseBtn" style="background:none; border:none; font-size:24px; cursor:pointer; line-height:1; color:#6b7280;" title="Close">&times;</button>
           </div>
         </div>
@@ -12088,6 +12101,7 @@
           <img src="web_data/clb_banner.png" alt="Cell Line Browser" style="height:44px; width:auto; min-width:0; flex:0 1 auto; object-fit:contain; object-position:left center;">
           <div style="margin-left:auto; display:flex; align-items:center; gap:6px;">
             <button id="clbVirusBtn" class="btn btn-outline btn-sm mobile-hide" title="Overview of the viral RNA scan: which cell lines carry viral RNA in their RNA-seq data, beside the Cellosaurus virus records">Viral RNA</button>
+            <button onclick="app.copyPopoutLink()" class="btn btn-outline btn-sm mobile-hide" title="Copy a web address that opens the Cell Line Browser directly">Copy link</button>
             <button id="clbInfoBtn" class="btn btn-outline btn-sm clb-icon-btn" title="How the Cell Line Browser works: the filters, sorts, quick filters, symbols, warnings and where each piece of data comes from">?</button>
             <button id="clbExportMenuBtn" class="btn btn-outline btn-sm mobile-hide" title="Save the browser as an image, a spreadsheet, a methods text or a file for an AI assistant">Export &#9662;</button>
             <button id="clbExportImageBtn" class="btn btn-outline btn-sm mobile-hide" style="display:none;" title="Capture the Cell Line Browser as an image (PNG / TIFF / PDF / PowerPoint)">Export image...</button>
@@ -12771,7 +12785,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_39"></script>
+    <script src="app.js?v=v92_40"></script>
     <script src="tour.js?v=v92_28"></script>
 </body>
 </html>
