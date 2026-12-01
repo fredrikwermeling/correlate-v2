@@ -2704,6 +2704,14 @@
             /* Strip secondary controls / decorative chrome so the chart + key
                text get the space. Tagged elements keep working on desktop. */
             .mobile-hide { display: none !important; }
+            /* Comparison popout: a short header, tap the text to read all of it. */
+            #selectionInspectModal .modal-header { padding: 8px 12px; align-items: flex-start; }
+            #selectionInspectModal .modal-header .btn { display: none !important; }
+            #selectionInspectTitle { font-size: 16px; line-height: 1.25; }
+            #selectionInspectSubtitle { max-height: 2.9em; overflow: hidden; position: relative; line-height: 1.4; }
+            #selectionInspectSubtitle::after { content: 'more'; position: absolute; right: 0; bottom: 0; padding-left: 26px; color: #4c782e; font-weight: 600; background: linear-gradient(90deg, rgba(243,250,238,0), #f3faee 40%); }
+            #selectionInspectSubtitle.is-open { max-height: none; }
+            #selectionInspectSubtitle.is-open::after { content: none; }
             #clbUmapSection { padding: 0 4px 8px !important; }
             #clbUmapCard { margin-top: 4px !important; }
             #clbUmapComponentRow, #clbUmapLoadingsSidecar, #clbUmapSelectionControls .clb-umap-sep { display: none !important; }
@@ -3165,7 +3173,8 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
-                <p><strong>v.92.51 (2026-12-01)</strong></p><ul><li>PCA / UMAP: a table under the plot shows what stands out in each cluster or group (tissue, subtype, mutations) against the other cell lines in the plot, with a link to the full comparison for each.</li></ul>
+                <p><strong>v.92.52 (2026-12-01)</strong></p><ul><li>Phone: the comparison popout has a short header; tap the text to read all of it.</li></ul>
+<p><strong>v.92.51 (2026-12-01)</strong></p><ul><li>PCA / UMAP: a table under the plot shows what stands out in each cluster or group (tissue, subtype, mutations) against the other cell lines in the plot, with a link to the full comparison for each.</li></ul>
 <p><strong>v.92.50 (2026-12-01)</strong></p><ul><li>PCA / UMAP clusters: the automatic number takes the finer split when one more cluster separates nearly as well, so two visible sub-groups are no longer merged into one.</li></ul>
 <p><strong>v.92.49 (2026-12-01)</strong></p><ul><li>PCA / UMAP: Compare with the rest opens the usual selection comparison (origin, genetic alterations, gene effect, expression) for a clicked cluster, group or lasso, against the other cell lines in the plot. A note under the plot says how the clusters are made.</li></ul>
 <p><strong>v.92.48 (2026-12-01)</strong></p><ul><li>PCA / UMAP: cell line names are placed so they do not overlap each other, and each name takes a darker shade of the color of its group.</li></ul>
@@ -9394,7 +9403,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.51</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.52</a>
         </span>
     </div>
 
@@ -11266,7 +11275,7 @@
             <div class="modal-header">
                 <div style="flex:1 1 auto; min-width:0;">
                     <h3 id="selectionInspectTitle">Inspect selection</h3>
-                    <div id="selectionInspectSubtitle" style="font-size:11px; color:var(--gray-500); margin-top:1px;"></div>
+                    <div id="selectionInspectSubtitle" onclick="this.classList.toggle('is-open')" style="font-size:11px; color:var(--gray-500); margin-top:1px;"></div>
                 </div>
                 <button onclick="app.openSelectionInspectInNewTab()" class="btn btn-outline btn-sm" style="font-size:11px; padding:3px 8px; margin-right:8px; flex:0 0 auto; color:var(--green-700); border-color:var(--green-400);" title="Open this comparison (same cell lines, comparison group and cutoffs) in a new browser tab so you can keep working here">New tab &#8599;</button>
                 <button id="selectionInspectClose" class="modal-close" title="Close">&times;</button>
@@ -12841,7 +12850,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_51"></script>
+    <script src="app.js?v=v92_52"></script>
     <script src="tour.js?v=v92_28"></script>
 </body>
 </html>
