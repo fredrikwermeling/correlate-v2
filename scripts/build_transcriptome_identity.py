@@ -21,7 +21,10 @@ Status:
   sub        none does, but that says little about this cell line: either
              many cell lines of its subtype are the same (why: 'common', e.g.
              cutaneous squamous lines resemble head and neck squamous lines)
-             or the subtype has too few cell lines to judge (why: 'few').
+             or the subtype has too few cell lines to judge (why: 'few'),
+             or at least 3 of the 5 nearest are the same kind of cancer in
+             another organ (why: 'kind', e.g. a lung squamous line nearest
+             to head and neck squamous lines), which is not a wrong label.
              Carries peers / peersApart.
   unchecked  tissue Unknown / Other, or fewer than 5 cell lines with mRNA
 
@@ -42,6 +45,12 @@ from matrix_io import read_float  # noqa: E402
 W = os.path.join(HERE, '..', 'web_data')
 N_GENES, K = 5000, 5
 MIN_PEERS, MAX_APART = 10, 0.15
+# Kinds of cancer that recur across organs, read from the disease names.
+KINDS = [('Squamous Cell Carcinoma', 'squamous'), ('Adenocarcinoma', 'adenocarcinoma'), ('Melanoma', 'melanoma'),
+         ('Neuroendocrine', 'neuroendocrine'), ('Small Cell Lung', 'neuroendocrine'), ('Sarcoma', 'sarcoma'),
+         ('Glioma', 'glioma'), ('Glioblastoma', 'glioma'), ('Lymphoma', 'lymphoma'), ('Leukemia', 'leukemia'),
+         ('Neuroblastoma', 'neuroblastoma'), ('Mesothelioma', 'mesothelioma'), ('Urothelial', 'urothelial'),
+         ('Hepatocellular', 'hepatocellular'), ('Renal Cell', 'renal cell')]
 
 
 def main():
@@ -53,6 +62,11 @@ def main():
     ids = [c for c in md['cellLines'] if c in ecol]
     lin = [cm['lineage'].get(c) or 'Unknown' for c in ids]
     sub = [cm['primaryDisease'].get(c) or '' for c in ids]
+
+    def kind(c):
+        text = f"{cm['primaryDisease'].get(c) or ''} | {cm['oncotreeSubtype'].get(c) or ''}"
+        return next((k for w, k in KINDS if w in text), None)
+    kinds = {c: kind(c) for c in ids}
     patient = {r['ModelID']: r['PatientID'] for r in csv.DictReader(open(os.path.join(HERE, 'Model_25Q3.csv')))}
 
     A = np.nan_to_num(X[:, [ecol[c] for c in ids]].T.astype(np.float64))
@@ -98,7 +112,10 @@ def main():
         peers = [x for x in group[(lin[i], sub[i])] if x != c and (patient.get(x) or x) != (patient.get(c) or c)]
         apart = sum(1 for x in peers if first[x] == 'other')
         out[c]['peers'], out[c]['peersApart'] = len(peers), apart
-        if len(peers) < MIN_PEERS:
+        same_kind = kinds[c] and sum(1 for j in nn[i] if kinds[ids[j]] == kinds[c]) >= 3
+        if same_kind:
+            out[c]['s'], out[c]['why'] = 'sub', 'kind'
+        elif len(peers) < MIN_PEERS:
             out[c]['s'], out[c]['why'] = 'sub', 'few'
         elif apart / len(peers) > MAX_APART:
             out[c]['s'], out[c]['why'] = 'sub', 'common'
@@ -109,7 +126,7 @@ def main():
 
     checked = sum(v for k, v in tally.items() if k != 'unchecked')
     res = {
-        '_description': 'Whole-transcriptome identity check: for each CRISPR-cohort cell line with mRNA data, its five most similar cell lines (Pearson r over the 5,000 most variable genes, z-scored; cell lines from the same patient excluded) and whether they share its tissue. s: match (2+ of 5 share its tissue), mixed (1 does and 3+ share another tissue), other (none does, although at least 10 other cell lines of its subtype exist and at most 15% of them are the same: the cell line stands apart from its own type), sub (none does, but many cell lines of its subtype are the same, why common, or the subtype is too small to judge, why few; says little about this cell line), unchecked (tissue Unknown/Other or under 5 cell lines). like: the other tissue it most resembles. peers / peersApart: other cell lines of the same subtype, and how many of those have no same-tissue neighbor either.',
+        '_description': 'Whole-transcriptome identity check: for each CRISPR-cohort cell line with mRNA data, its five most similar cell lines (Pearson r over the 5,000 most variable genes, z-scored; cell lines from the same patient excluded) and whether they share its tissue. s: match (2+ of 5 share its tissue), mixed (1 does and 3+ share another tissue), other (none does, although at least 10 other cell lines of its subtype exist and at most 15% of them are the same: the cell line stands apart from its own type), sub (none does, but many cell lines of its subtype are the same, why common, or the subtype is too small to judge, why few, or its nearest cell lines are the same kind of cancer in another organ, why kind; says little about this cell line), unchecked (tissue Unknown/Other or under 5 cell lines). like: the other tissue it most resembles. peers / peersApart: other cell lines of the same subtype, and how many of those have no same-tissue neighbor either.',
         'source': 'DepMap 26Q1 OmicsExpressionTPMLogp1; patient IDs from the DepMap Model table',
         'genes': N_GENES, 'k': K,
         'counts': dict(tally),

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="data-version" content="4b5185cd09">
+    <meta name="data-version" content="713091ce91">
     <title>Correlate V2</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -3187,7 +3187,8 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
-                <p><strong>v.92.69 (2026-12-01)</strong></p><ul><li>Expression identity note names the kind of cancer when the most similar cell lines share one across tissues, for example "closest to squamous cell carcinoma cell lines (Head and Neck, Esophagus/Stomach)" instead of naming a single tissue.</li><li>PCA / UMAP: label a cell line by typing its name (several with commas).</li></ul>
+                <p><strong>v.92.70 (2026-12-01)</strong></p><ul><li>Expression identity check compares by kind of cancer, not only tissue: a cell line whose most similar cell lines are the same kind of cancer in another organ (a lung squamous line next to head and neck squamous lines) is no longer marked. 42 cell lines carry the mark.</li></ul>
+<p><strong>v.92.69 (2026-12-01)</strong></p><ul><li>Expression identity note names the kind of cancer when the most similar cell lines share one across tissues, for example "closest to squamous cell carcinoma cell lines (Head and Neck, Esophagus/Stomach)" instead of naming a single tissue.</li><li>PCA / UMAP: label a cell line by typing its name (several with commas).</li></ul>
 <p><strong>v.92.68 (2026-12-01)</strong></p><ul><li>PCA / UMAP: the note under the buttons uses the same width as the table below it, so a short note stays on one line.</li></ul>
 <p><strong>v.92.67 (2026-12-01)</strong></p><ul><li>PCA / UMAP: Copy asks what to put in the picture: the plot, the loadings and the table of what stands out in each group. A split plot is copied with all three panels and the key.</li></ul>
 <p><strong>v.92.66 (2026-12-01)</strong></p><ul><li>PCA / UMAP, Split by a gene: three panels of equal size on the same square axes, one shared key beside them, panel titles that name the gene, and each group keeps the same color in all three panels (the colors used to be reassigned per panel).</li></ul>
@@ -9434,7 +9435,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.69</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.70</a>
         </span>
     </div>
 
@@ -12883,7 +12884,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_69"></script>
+    <script src="app.js?v=v92_70"></script>
     <script src="tour.js?v=v92_58"></script>
 </body>
 </html>
