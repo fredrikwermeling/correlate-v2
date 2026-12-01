@@ -3165,7 +3165,8 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
-                <p><strong>v.92.50 (2026-12-01)</strong></p><ul><li>PCA / UMAP clusters: the automatic number takes the finer split when one more cluster separates nearly as well, so two visible sub-groups are no longer merged into one.</li></ul>
+                <p><strong>v.92.51 (2026-12-01)</strong></p><ul><li>PCA / UMAP: a table under the plot shows what stands out in each cluster or group (tissue, subtype, mutations) against the other cell lines in the plot, with a link to the full comparison for each.</li></ul>
+<p><strong>v.92.50 (2026-12-01)</strong></p><ul><li>PCA / UMAP clusters: the automatic number takes the finer split when one more cluster separates nearly as well, so two visible sub-groups are no longer merged into one.</li></ul>
 <p><strong>v.92.49 (2026-12-01)</strong></p><ul><li>PCA / UMAP: Compare with the rest opens the usual selection comparison (origin, genetic alterations, gene effect, expression) for a clicked cluster, group or lasso, against the other cell lines in the plot. A note under the plot says how the clusters are made.</li></ul>
 <p><strong>v.92.48 (2026-12-01)</strong></p><ul><li>PCA / UMAP: cell line names are placed so they do not overlap each other, and each name takes a darker shade of the color of its group.</li></ul>
 <p><strong>v.92.47 (2026-12-01)</strong></p><ul><li>PCA / UMAP is available on phones: under 3. Analyze in the Cell Line Browser. The plot fills the screen width and the group buttons under it replace the key; gates, plot size and exports stay desktop only.</li></ul>
@@ -9393,7 +9394,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.50</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.51</a>
         </span>
     </div>
 
@@ -12568,6 +12569,7 @@
                     <button id="clbUmapCopyGroupsBtn" class="btn btn-sm btn-outline" style="font-size:11px;" title="Copy every cell line in the plot with the group it belongs to, as a two-column table">Copy all groups as a table</button>
                 </div>
                 <div id="clbUmapClusterNote" style="font-size:11px; color:#6b7280; line-height:1.4; max-width:900px;"></div>
+                <div id="clbUmapGroupTable" style="width:100%; max-width:1100px; overflow-x:auto;"></div>
             </div>
             <!-- ===== V2 ONLY: gates (UMAP lasso comparison) =====
                  Inside the V2-only dimensionality-reduction block already. -->
@@ -12839,7 +12841,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_50"></script>
+    <script src="app.js?v=v92_51"></script>
     <script src="tour.js?v=v92_28"></script>
 </body>
 </html>
