@@ -24,7 +24,11 @@ Status:
              or the subtype has too few cell lines to judge (why: 'few'),
              or at least 3 of the 5 nearest are the same kind of cancer in
              another organ (why: 'kind', e.g. a lung squamous line nearest
-             to head and neck squamous lines), which is not a wrong label.
+             to head and neck squamous lines), which is not a wrong label,
+             or cell lines of its own subtype are nearly as similar as the
+             nearest ones (why: 'near': the 5th nearest overall beats the
+             mean of its five best own-subtype matches by under 0.15 in r),
+             so it is in a crowded neighborhood rather than out of place.
              Carries peers / peersApart.
   unchecked  tissue Unknown / Other, or fewer than 5 cell lines with mRNA
 
@@ -45,6 +49,7 @@ from matrix_io import read_float  # noqa: E402
 W = os.path.join(HERE, '..', 'web_data')
 N_GENES, K = 5000, 5
 MIN_PEERS, MAX_APART = 10, 0.15
+MIN_GAP = 0.15
 # Kinds of cancer that recur across organs, read from the disease names.
 KINDS = [('Squamous Cell Carcinoma', 'squamous'), ('Adenocarcinoma', 'adenocarcinoma'), ('Melanoma', 'melanoma'),
          ('Neuroendocrine', 'neuroendocrine'), ('Small Cell Lung', 'neuroendocrine'), ('Sarcoma', 'sarcoma'),
@@ -113,12 +118,19 @@ def main():
         apart = sum(1 for x in peers if first[x] == 'other')
         out[c]['peers'], out[c]['peersApart'] = len(peers), apart
         same_kind = kinds[c] and sum(1 for j in nn[i] if kinds[ids[j]] == kinds[c]) >= 3
+        pj = [j for j in range(len(ids)) if lin[j] == lin[i] and sub[j] == sub[i] and P[j] != P[i]]
+        own5 = float(np.sort(S[i, pj])[::-1][:5].mean()) if pj else float('nan')
+        gap = float(S[i, nn[i][K - 1]]) - own5
+        if pj:
+            out[c]['gap'] = round(gap, 2)
         if same_kind:
             out[c]['s'], out[c]['why'] = 'sub', 'kind'
         elif len(peers) < MIN_PEERS:
             out[c]['s'], out[c]['why'] = 'sub', 'few'
         elif apart / len(peers) > MAX_APART:
             out[c]['s'], out[c]['why'] = 'sub', 'common'
+        elif gap < MIN_GAP:
+            out[c]['s'], out[c]['why'] = 'sub', 'near'
         else:
             continue
         tally['other'] -= 1
@@ -126,7 +138,7 @@ def main():
 
     checked = sum(v for k, v in tally.items() if k != 'unchecked')
     res = {
-        '_description': 'Whole-transcriptome identity check: for each CRISPR-cohort cell line with mRNA data, its five most similar cell lines (Pearson r over the 5,000 most variable genes, z-scored; cell lines from the same patient excluded) and whether they share its tissue. s: match (2+ of 5 share its tissue), mixed (1 does and 3+ share another tissue), other (none does, although at least 10 other cell lines of its subtype exist and at most 15% of them are the same: the cell line stands apart from its own type), sub (none does, but many cell lines of its subtype are the same, why common, or the subtype is too small to judge, why few, or its nearest cell lines are the same kind of cancer in another organ, why kind; says little about this cell line), unchecked (tissue Unknown/Other or under 5 cell lines). like: the other tissue it most resembles. peers / peersApart: other cell lines of the same subtype, and how many of those have no same-tissue neighbor either.',
+        '_description': 'Whole-transcriptome identity check: for each CRISPR-cohort cell line with mRNA data, its five most similar cell lines (Pearson r over the 5,000 most variable genes, z-scored; cell lines from the same patient excluded) and whether they share its tissue. s: match (2+ of 5 share its tissue), mixed (1 does and 3+ share another tissue), other (none does, although at least 10 other cell lines of its subtype exist and at most 15% of them are the same: the cell line stands apart from its own type), sub (none does, but many cell lines of its subtype are the same, why common, or the subtype is too small to judge, why few, or its nearest cell lines are the same kind of cancer in another organ, why kind, or cell lines of its own subtype are nearly as similar as the nearest ones, why near; says little about this cell line). A marked cell line (other) is therefore clearly more similar to other cancers than to its own subtype: gap is the Pearson r of its 5th nearest cell line minus the mean r of its five best own-subtype matches, at least 0.15, unchecked (tissue Unknown/Other or under 5 cell lines). like: the other tissue it most resembles. peers / peersApart: other cell lines of the same subtype, and how many of those have no same-tissue neighbor either.',
         'source': 'DepMap 26Q1 OmicsExpressionTPMLogp1; patient IDs from the DepMap Model table',
         'genes': N_GENES, 'k': K,
         'counts': dict(tally),
