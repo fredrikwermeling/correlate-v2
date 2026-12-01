@@ -3182,7 +3182,8 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
-                <p><strong>v.92.61 (2026-12-01)</strong></p><ul><li>Comparison popout: the two volcano plots are wider (up to 480 px) and their text grows with them.</li></ul>
+                <p><strong>v.92.62 (2026-12-01)</strong></p><ul><li>PCA / UMAP: always follows the Cell Line Browser filters when opened after they changed; Reset no longer switches it to all cell lines. Most used cell lines names the common and very common ones, at most 15 and at least the 3 most used.</li></ul>
+<p><strong>v.92.61 (2026-12-01)</strong></p><ul><li>Comparison popout: the two volcano plots are wider (up to 480 px) and their text grows with them.</li></ul>
 <p><strong>v.92.60 (2026-12-01)</strong></p><ul><li>PCA / UMAP: Download table gives every cell line in the plot with its cluster, tissue, subtype and disease, sex, primary or metastasis, number of papers, the cell banks that sell it with catalog numbers, and its position in the plot.</li></ul>
 <p><strong>v.92.59 (2026-12-01)</strong></p><ul><li>Cell line Wiki: Download all gives one zip that unpacks to a folder named after the cell line, holding the Wiki as a PDF, the full gene list (gene effect, expression, mutations, copy number) and the drug responses as Excel files, with a short README.</li></ul>
 <p><strong>v.92.58 (2026-12-01)</strong></p><ul><li>Tour of the app: the Cell Line Browser and PCA pictures show the current layout. A PCA now draws the same way round every time (a component could come out mirrored from one run to the next).</li></ul>
@@ -9421,7 +9422,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.61</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.62</a>
         </span>
     </div>
 
@@ -12480,7 +12481,7 @@
                 <span class="clb-umap-sep"></span>
                 <span class="umap-grp">
                 <span class="clb-umap-lbl">Labels</span>
-                <button id="clbUmapLabelTopBtn" class="clb-umap-btn" title="Name the 15 most-used cell lines in the plot (by papers), as landmarks for finding your way around it">Most used cell lines</button>
+                <button id="clbUmapLabelTopBtn" class="clb-umap-btn" title="Name the common and very common cell lines in the plot (by papers, at most 15, at least the 3 most used), as landmarks for finding your way around it">Most used cell lines</button>
                 <button id="clbUmapClearLabelsBtn" class="clb-umap-btn" title="Remove all cell-line labels from the plot" style="display:none;">Clear labels</button>
                 </span>
             </div>
@@ -12868,7 +12869,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_61"></script>
+    <script src="app.js?v=v92_62"></script>
     <script src="tour.js?v=v92_58"></script>
 </body>
 </html>
