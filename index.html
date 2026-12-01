@@ -3187,7 +3187,8 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
-                <p><strong>v.92.75 (2026-12-01)</strong></p><ul><li>Expression identity check: the similarity gap needed for a mark is 0.10, which keeps the clear cases and a few borderline ones such as LN-229 and SK-HEP-1. 25 cell lines carry the mark.</li></ul>
+                <p><strong>v.92.76 (2026-12-01)</strong></p><ul><li>Corrected the count in the note for v.92.75 (21 marked cell lines, not 25).</li></ul>
+<p><strong>v.92.75 (2026-12-01)</strong></p><ul><li>Expression identity check: the similarity gap needed for a mark is 0.10, which keeps the clear cases and a few borderline ones such as LN-229 and SK-HEP-1. 21 cell lines carry the mark.</li></ul>
 <p><strong>v.92.74 (2026-12-01)</strong></p><ul><li>Expression identity check: a cell line is marked only when it is clearly more similar to other cancers than to its own subtype. Cell lines whose own type is nearly as similar as their nearest neighbors, which sit among their own type in a PCA, lost the mark.</li></ul>
 <p><strong>v.92.73 (2026-12-01)</strong></p><ul><li>PCA / UMAP: the clicked cell line is also named when the plot has to be drawn first, not only when it was already there.</li></ul>
 <p><strong>v.92.72 (2026-12-01)</strong></p><ul><li>PCA / UMAP: the cell line you clicked in the Cell Line Browser list is named in the plot, in bold with a dark frame, when the PCA opens.</li></ul>
@@ -9440,7 +9441,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.75</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.76</a>
         </span>
     </div>
 
@@ -12889,7 +12890,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_75"></script>
+    <script src="app.js?v=v92_76"></script>
     <script src="tour.js?v=v92_58"></script>
 </body>
 </html>
