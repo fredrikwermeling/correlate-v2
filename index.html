@@ -3156,7 +3156,8 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
-                <p><strong>v.92.45 (2026-12-01)</strong></p><ul><li>PCA / UMAP: new Color by Clusters, which finds clusters in the plot (automatic or a set number). The groups of any coloring are listed under the plot: click one or more to select their cell lines, then copy the names, tick them in the Cell Line Browser, or run a new analysis with only these. Copy all groups as a table gives every cell line with its group.</li></ul>
+                <p><strong>v.92.46 (2026-12-01)</strong></p><ul><li>PCA / UMAP: no Run button. The plot is drawn when the popout opens and again when a setting under Data changes, or when the Cell Line Browser list it uses has changed.</li></ul>
+<p><strong>v.92.45 (2026-12-01)</strong></p><ul><li>PCA / UMAP: new Color by Clusters, which finds clusters in the plot (automatic or a set number). The groups of any coloring are listed under the plot: click one or more to select their cell lines, then copy the names, tick them in the Cell Line Browser, or run a new analysis with only these. Copy all groups as a table gives every cell line with its group.</li></ul>
 <p><strong>v.92.44 (2026-11-30)</strong></p>
                 <ul>
                   <li>Gene Browser, Gene structure: "How to read this list" is folded away until clicked, and the intro is shorter.</li>
@@ -9379,7 +9380,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.45</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.46</a>
         </span>
     </div>
 
@@ -12364,16 +12365,14 @@
             </div>
           </div>
         </div>
-        <!-- ===== V2 ONLY: Dimensionality Reduction (PCA / UMAP) =====
-             Kept out of the simpler build. Collapsed by default so the browser
-             opens on the cell-line list; everything lives inside
-             #clbUmapSection, so the whole block can be dropped in one piece.
-             Hidden on phones as well, it is a heavy interactive analysis. -->
+        <!-- ===== Dimensionality Reduction (PCA / UMAP), in every build =====
+             Everything lives inside #clbUmapSection. Hidden on phones, it is
+             a heavy interactive analysis. -->
         <div id="clbUmapSection" class="mobile-hide" style="display:none; position:fixed; inset:0; z-index:1356; background:rgba(0,0,0,0.5); align-items:flex-start; justify-content:center; padding:0 20px 20px; overflow-y:auto;">
           <div id="clbUmapCard" style="background:#fff; width:100%; max-width:min(98vw, 1600px); margin-top:20px; border-radius:8px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.25); position:relative;">
             <div style="position:sticky; top:0; z-index:4; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 18px; border-bottom:1px solid #e5e7eb; background:linear-gradient(90deg,#f3faee,#fff); border-radius:8px 8px 0 0;">
               <div><h3 style="margin:0; font-size:17px; color:#4c782e;">Dimensionality reduction</h3>
-                <div id="clbUmapToggleHint" style="font-size:12px; color:var(--gray-500); margin-top:1px;">PCA or UMAP over the cell lines, with lasso selection and gate comparison. The cell line menu can use the Cell Line Browser's current list.</div></div>
+                <div id="clbUmapToggleHint" style="font-size:12px; color:var(--gray-500); margin-top:1px;">PCA or UMAP over the cell lines. The plot is drawn when this opens and again when a setting under Data changes.</div></div>
               <div class="clb-umap-row" style="margin:0 0 0 auto; flex-wrap:nowrap;">
                 <button id="clbUmapPngBtn" class="clb-umap-btn" title="Choose format, print size and resolution">Export image</button>
                 <button class="clb-umap-btn mobile-hide" onclick="app._copyUmapPlot()" title="Copy this as an image to the clipboard (with the loadings when they are shown), ready to paste into an email or slide">Copy</button>
@@ -12411,7 +12410,7 @@
                 <input type="text" id="clbUmapGeneList" class="clb-umap-ctl" placeholder="your own gene list" title="Optional: restrict the analysis to this gene list (comma / semicolon / whitespace separated). Leave empty to use the top-variance genes across the dataset." style="width:150px;" autocomplete="off">
                 <button id="clbUmapGeneListClear" class="clb-umap-btn" style="display:none;" title="Clear custom gene list">&times;</button>
                 <span class="clb-umap-sep"></span>
-                <button id="clbUmapRunBtn" class="clb-umap-btn" style="background:#5d9239; color:white; border-color:#5d9239;">Run analysis</button>
+                <button id="clbUmapRunBtn" class="clb-umap-btn" style="display:none;">Run analysis</button>
                 <button id="clbUmapResetBtn" class="clb-umap-btn" style="background:#ef4444; color:white; border-color:#ef4444;" title="Clear everything and start fresh">Reset</button>
             </div>
             <!-- Row 2: how the dots are colored and named -->
@@ -12825,7 +12824,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_45"></script>
+    <script src="app.js?v=v92_46"></script>
     <script src="tour.js?v=v92_28"></script>
 </body>
 </html>
