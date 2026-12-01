@@ -3182,7 +3182,8 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
-                <p><strong>v.92.62 (2026-12-01)</strong></p><ul><li>PCA / UMAP: always follows the Cell Line Browser filters when opened after they changed; Reset no longer switches it to all cell lines. Most used cell lines names the common and very common ones, at most 15 and at least the 3 most used.</li></ul>
+                <p><strong>v.92.63 (2026-12-01)</strong></p><ul><li>Expression identity note reworded: a cell line whose gene expression is closest to another tissue is described as that (mark &#8776;, "closest to Head and Neck cell lines"), without saying it is not its own tissue. It is often a shared cell type, such as squamous cancers of different sites.</li></ul>
+<p><strong>v.92.62 (2026-12-01)</strong></p><ul><li>PCA / UMAP: always follows the Cell Line Browser filters when opened after they changed; Reset no longer switches it to all cell lines. Most used cell lines names the common and very common ones, at most 15 and at least the 3 most used.</li></ul>
 <p><strong>v.92.61 (2026-12-01)</strong></p><ul><li>Comparison popout: the two volcano plots are wider (up to 480 px) and their text grows with them.</li></ul>
 <p><strong>v.92.60 (2026-12-01)</strong></p><ul><li>PCA / UMAP: Download table gives every cell line in the plot with its cluster, tissue, subtype and disease, sex, primary or metastasis, number of papers, the cell banks that sell it with catalog numbers, and its position in the plot.</li></ul>
 <p><strong>v.92.59 (2026-12-01)</strong></p><ul><li>Cell line Wiki: Download all gives one zip that unpacks to a folder named after the cell line, holding the Wiki as a PDF, the full gene list (gene effect, expression, mutations, copy number) and the drug responses as Excel files, with a short README.</li></ul>
@@ -9422,7 +9423,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.62</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.63</a>
         </span>
     </div>
 
@@ -12097,7 +12098,7 @@
 
           <p style="margin-top:14px;"><strong>&#9888; Warning marks</strong>: a triangle beside a cell line's name means <a href="https://www.cellosaurus.org/" target="_blank" style="color:#0066cc;" rel="noopener noreferrer">Cellosaurus</a> records a problem with it. 56 of the 1,208 lines are flagged. Hover the mark for the full explanation, or open the line to see it with a link to the source.</p>
           <p style="margin-top:14px;"><strong>P / M / R origin marks</strong>: a letter beside a cell line's name says where the sample was taken: <b style="color:#9ca3af;">P</b> the primary tumor, <b style="color:#7c3aed;">M</b> a metastasis, <b style="color:#b45309;">R</b> a recurrent tumor. Cell lines with no record carry no letter. From the DepMap Model table; the list can also be sorted by it.</p>
-          <p style="margin-top:14px;"><strong style="color:#b45309;">&#8800; Expression mark</strong>: the gene expression of this cell line looks like another tissue than the one it is annotated as (its five most similar cell lines by whole transcriptome are all from other tissues). It can mean a misclassified or changed cell line, or two cancer types that simply look alike. Hover the mark to see which tissue.</p>
+          <p style="margin-top:14px;"><strong style="color:#92400e;">&#8776; Expression mark</strong>: the gene expression of this cell line is closest to cell lines of another tissue (its five most similar cell lines by whole transcriptome are all from other tissues). Often this is a shared cell type, as squamous cancers of skin and of head and neck look alike; less often a misclassified or changed cell line. Hover the mark to see which tissue.</p>
           <p style="margin-top:14px;"><strong>&#129440; Virus marks</strong>: a virus beside a cell line's name means <a href="https://www.cellosaurus.org/" target="_blank" style="color:#0066cc;" rel="noopener noreferrer">Cellosaurus</a> records which virus the line was transformed by. 53 of the 1,208 lines carry one, most often EBV, HPV16/18 or HBV. It matters because viral oncoproteins override host pathways: an HPV-transformed line behaves as p53- and RB-deficient whatever its <em>TP53</em> and <em>RB1</em> sequence says, and an EBV-immortalised lymphoblastoid line is not a tumor line at all. <b>A line without the mark simply has no such record</b>, which is not the same as being free of the virus. The matching quick filters are named &ldquo;Confirmed &hellip;-transformed&rdquo; for that reason.</p>
 
           <ul style="margin:4px 0 10px 20px;">
@@ -12869,7 +12870,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_62"></script>
+    <script src="app.js?v=v92_63"></script>
     <script src="tour.js?v=v92_58"></script>
 </body>
 </html>
