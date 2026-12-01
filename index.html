@@ -3173,7 +3173,8 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
-                <p><strong>v.92.52 (2026-12-01)</strong></p><ul><li>Phone: the comparison popout has a short header; tap the text to read all of it.</li></ul>
+                <p><strong>v.92.53 (2026-12-01)</strong></p><ul><li>Cell Line Browser: literature use and cell bank share one menu, with one pick of each kind. On phones, menu entries keep their normal wording with the count last.</li></ul>
+<p><strong>v.92.52 (2026-12-01)</strong></p><ul><li>Phone: the comparison popout has a short header; tap the text to read all of it.</li></ul>
 <p><strong>v.92.51 (2026-12-01)</strong></p><ul><li>PCA / UMAP: a table under the plot shows what stands out in each cluster or group (tissue, subtype, mutations) against the other cell lines in the plot, with a link to the full comparison for each.</li></ul>
 <p><strong>v.92.50 (2026-12-01)</strong></p><ul><li>PCA / UMAP clusters: the automatic number takes the finer split when one more cluster separates nearly as well, so two visible sub-groups are no longer merged into one.</li></ul>
 <p><strong>v.92.49 (2026-12-01)</strong></p><ul><li>PCA / UMAP: Compare with the rest opens the usual selection comparison (origin, genetic alterations, gene effect, expression) for a clicked cluster, group or lasso, against the other cell lines in the plot. A note under the plot says how the clusters are made.</li></ul>
@@ -9403,7 +9404,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.52</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.53</a>
         </span>
     </div>
 
@@ -12226,8 +12227,7 @@
               </div>
 
               <span class="clb-break"></span>
-              <select id="clbUsageFilter" style="width:250px;" title="Filter by how often a cell line appears in papers (Europe PMC). Unfiltered, every cell line is listed."><option value="">Literature use: all cell lines</option></select>
-              <select id="clbBankFilter" style="width:230px;" title="Filter by which cell bank sells the cell line, according to Cellosaurus. Unfiltered, every cell line is listed, also those in no cell bank."><option value="">Cell bank: all cell lines</option></select>
+              <select id="clbAccessFilter" style="width:250px;" title="Filter by how often a cell line appears in papers (Europe PMC), or by which cell bank sells it (Cellosaurus). One pick of each kind can be active."><option value="">Literature use / cell bank...</option></select>
               <span class="clb-sep"></span>
               <div id="clbCollectionFilterWrap" class="clb-anchor">
                 <button id="clbCollectionBtn" class="btn btn-outline btn-sm" type="button" title="Pick or exclude quick filters (include/exclude, like the alteration grids)">Quick filters<span id="clbCollectionCount" style="color:#6b7280; font-weight:400; margin-left:5px;"></span></button>
@@ -12850,7 +12850,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_52"></script>
+    <script src="app.js?v=v92_53"></script>
     <script src="tour.js?v=v92_28"></script>
 </body>
 </html>
