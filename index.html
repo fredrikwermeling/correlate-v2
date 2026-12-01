@@ -3187,7 +3187,8 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
-                <p><strong>v.92.68 (2026-12-01)</strong></p><ul><li>PCA / UMAP: the note under the buttons uses the same width as the table below it, so a short note stays on one line.</li></ul>
+                <p><strong>v.92.69 (2026-12-01)</strong></p><ul><li>Expression identity note names the kind of cancer when the most similar cell lines share one across tissues, for example "closest to squamous cell carcinoma cell lines (Head and Neck, Esophagus/Stomach)" instead of naming a single tissue.</li><li>PCA / UMAP: label a cell line by typing its name (several with commas).</li></ul>
+<p><strong>v.92.68 (2026-12-01)</strong></p><ul><li>PCA / UMAP: the note under the buttons uses the same width as the table below it, so a short note stays on one line.</li></ul>
 <p><strong>v.92.67 (2026-12-01)</strong></p><ul><li>PCA / UMAP: Copy asks what to put in the picture: the plot, the loadings and the table of what stands out in each group. A split plot is copied with all three panels and the key.</li></ul>
 <p><strong>v.92.66 (2026-12-01)</strong></p><ul><li>PCA / UMAP, Split by a gene: three panels of equal size on the same square axes, one shared key beside them, panel titles that name the gene, and each group keeps the same color in all three panels (the colors used to be reassigned per panel).</li></ul>
 <p><strong>v.92.65 (2026-12-01)</strong></p><ul><li>Expression identity check narrowed: a cell line is marked (&#8776;) only when it stands apart from its own type, that is when the other cell lines of its subtype do look like their tissue. 50 cell lines carry the mark, down from 164. A subtype that as a whole resembles another tissue, such as cutaneous squamous cell carcinoma, is described without a mark.</li><li>PCA / UMAP: the rows of controls line up in shared columns with equal widths.</li></ul>
@@ -9433,7 +9434,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.68</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.69</a>
         </span>
     </div>
 
@@ -12494,6 +12495,7 @@
                 <span class="clb-umap-sep"></span>
                 <span class="umap-grp">
                 <span class="clb-umap-lbl">Labels</span>
+                <input type="text" id="clbUmapLabelName" list="clbUmapLabelNames" class="clb-umap-ctl" placeholder="Name a cell line" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:136px;" title="Type the name of a cell line in the plot and press Enter to label it. Several names can be separated by commas."><datalist id="clbUmapLabelNames"></datalist>
                 <button id="clbUmapLabelTopBtn" class="clb-umap-btn" title="Name the common and very common cell lines in the plot (by papers, at most 15, at least the 3 most used), as landmarks for finding your way around it">Most used cell lines</button>
                 <button id="clbUmapClearLabelsBtn" class="clb-umap-btn" title="Remove all cell-line labels from the plot" style="display:none;">Clear labels</button>
                 </span>
@@ -12881,7 +12883,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_68"></script>
+    <script src="app.js?v=v92_69"></script>
     <script src="tour.js?v=v92_58"></script>
 </body>
 </html>
