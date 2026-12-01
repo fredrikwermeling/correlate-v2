@@ -422,6 +422,7 @@
 
         /* A label and its controls: one unit, laid out by the row on desktop. */
         .umap-grp { display: contents; }
+        .umap-tab-item { white-space: nowrap; }
         .umap-chips { display:flex; flex-wrap:wrap; gap:5px; max-width:900px; }
         .umap-chip { display:inline-flex; align-items:center; gap:5px; font-size:11px; line-height:1; padding:4px 9px; border:1px solid #d1d5db; border-radius:999px; background:#fff; color:#374151; cursor:pointer; font-family:inherit; }
         .umap-chip:hover { border-color:#5d9239; }
@@ -2716,6 +2717,10 @@
             #selectionInspectSubtitle.is-open::after { content: none; }
             #clbUmapBody .umap-grp { display: flex; flex: 0 0 100%; align-items: center; gap: 7px; flex-wrap: nowrap; min-width: 0; }
             #clbUmapBody .umap-grp #clbUmapColorGene { flex: 1 1 60px; min-width: 60px; width: auto !important; }
+            /* The summary table fits the screen: entries wrap instead of scrolling sideways. */
+            .umap-tab-item { white-space: normal; margin-bottom: 3px; }
+            #clbUmapGroupTable table { width: 100%; font-size: 12px !important; }
+            #clbUmapGroupTable td, #clbUmapGroupTable th { padding: 5px 5px !important; white-space: normal !important; }
             #clbUmapSection { padding: 0 4px 8px !important; }
             #clbUmapCard { margin-top: 4px !important; }
             #clbUmapComponentRow, #clbUmapLoadingsSidecar, #clbUmapSelectionControls .clb-umap-sep { display: none !important; }
@@ -3177,7 +3182,8 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
-                <p><strong>v.92.54 (2026-12-01)</strong></p><ul><li>Phone, PCA / UMAP: each label sits on the same row as its controls (Labels with its buttons, "or by gene" with the gene box).</li></ul>
+                <p><strong>v.92.55 (2026-12-01)</strong></p><ul><li>Phone, PCA / UMAP: the summary table keeps one text size and fits the screen width.</li></ul>
+<p><strong>v.92.54 (2026-12-01)</strong></p><ul><li>Phone, PCA / UMAP: each label sits on the same row as its controls (Labels with its buttons, "or by gene" with the gene box).</li></ul>
 <p><strong>v.92.53 (2026-12-01)</strong></p><ul><li>Cell Line Browser: literature use and cell bank share one menu, with one pick of each kind. On phones, menu entries keep their normal wording with the count last.</li></ul>
 <p><strong>v.92.52 (2026-12-01)</strong></p><ul><li>Phone: the comparison popout has a short header; tap the text to read all of it.</li></ul>
 <p><strong>v.92.51 (2026-12-01)</strong></p><ul><li>PCA / UMAP: a table under the plot shows what stands out in each cluster or group (tissue, subtype, mutations) against the other cell lines in the plot, with a link to the full comparison for each.</li></ul>
@@ -9409,7 +9415,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.54</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.55</a>
         </span>
     </div>
 
@@ -12587,7 +12593,7 @@
                     <button id="clbUmapCopyGroupsBtn" class="btn btn-sm btn-outline" style="font-size:11px;" title="Copy every cell line in the plot with the group it belongs to, as a two-column table">Copy all groups as a table</button>
                 </div>
                 <div id="clbUmapClusterNote" style="font-size:11px; color:#6b7280; line-height:1.4; max-width:900px;"></div>
-                <div id="clbUmapGroupTable" style="width:100%; max-width:1100px; overflow-x:auto;"></div>
+                <div id="clbUmapGroupTable" style="width:100%; max-width:1100px; overflow-x:auto; -webkit-text-size-adjust:100%; text-size-adjust:100%;"></div>
             </div>
             <!-- ===== V2 ONLY: gates (UMAP lasso comparison) =====
                  Inside the V2-only dimensionality-reduction block already. -->
@@ -12859,7 +12865,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_54"></script>
+    <script src="app.js?v=v92_55"></script>
     <script src="tour.js?v=v92_28"></script>
 </body>
 </html>
