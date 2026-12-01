@@ -3182,7 +3182,8 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
-                <p><strong>v.92.55 (2026-12-01)</strong></p><ul><li>Phone, PCA / UMAP: the summary table keeps one text size and fits the screen width.</li></ul>
+                <p><strong>v.92.56 (2026-12-01)</strong></p><ul><li>Cell Line Browser: the search box suggests matching cell lines as you type, on phones too. Punctuation is ignored, so A3 finds A-375.</li></ul>
+<p><strong>v.92.55 (2026-12-01)</strong></p><ul><li>Phone, PCA / UMAP: the summary table keeps one text size and fits the screen width.</li></ul>
 <p><strong>v.92.54 (2026-12-01)</strong></p><ul><li>Phone, PCA / UMAP: each label sits on the same row as its controls (Labels with its buttons, "or by gene" with the gene box).</li></ul>
 <p><strong>v.92.53 (2026-12-01)</strong></p><ul><li>Cell Line Browser: literature use and cell bank share one menu, with one pick of each kind. On phones, menu entries keep their normal wording with the count last.</li></ul>
 <p><strong>v.92.52 (2026-12-01)</strong></p><ul><li>Phone: the comparison popout has a short header; tap the text to read all of it.</li></ul>
@@ -9415,7 +9416,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.55</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.56</a>
         </span>
     </div>
 
@@ -12183,7 +12184,7 @@
           <div class="clb-row">
             <span class="clb-row-label clb-step-label">1. Filter</span>
             <div class="clb-row-items">
-              <input type="text" id="clbSearch" list="clbSearchOptions" autocomplete="off" placeholder="Search cell lines..." style="width:170px;"><datalist id="clbSearchOptions"></datalist>
+              <div class="clb-pair"><div class="clb-anchor"><input type="text" id="clbSearch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Search cell lines..." style="width:170px;"><div id="clbSearchDropdown" class="clb-dropdown" style="min-width:260px;"></div></div></div>
               <select id="clbTissueFilter" style="width:180px;"><option value="">All tissues</option></select>
               <select id="clbSubtypeFilter" disabled title="Choose a tissue first to narrow by subtype" style="width:180px;"><option value="">All subtypes</option></select>
               <select id="clbOncotreeFilter" style="width:190px;" title="Exact disease entity from Oncotree. Finer than the tissue and subtype fields, and reaches entities they cannot, for example chronic lymphocytic leukemia, which the disease field files under mature B-cell neoplasms."><option value="">All diseases</option></select>
@@ -12865,7 +12866,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_55"></script>
+    <script src="app.js?v=v92_56"></script>
     <script src="tour.js?v=v92_28"></script>
 </body>
 </html>
