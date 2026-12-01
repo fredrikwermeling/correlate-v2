@@ -3187,7 +3187,8 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
-                <p><strong>v.92.66 (2026-12-01)</strong></p><ul><li>PCA / UMAP, Split by a gene: three panels of equal size on the same square axes, one shared key beside them, panel titles that name the gene, and each group keeps the same color in all three panels (the colors used to be reassigned per panel).</li></ul>
+                <p><strong>v.92.67 (2026-12-01)</strong></p><ul><li>PCA / UMAP: Copy asks what to put in the picture: the plot, the loadings and the table of what stands out in each group. A split plot is copied with all three panels and the key.</li></ul>
+<p><strong>v.92.66 (2026-12-01)</strong></p><ul><li>PCA / UMAP, Split by a gene: three panels of equal size on the same square axes, one shared key beside them, panel titles that name the gene, and each group keeps the same color in all three panels (the colors used to be reassigned per panel).</li></ul>
 <p><strong>v.92.65 (2026-12-01)</strong></p><ul><li>Expression identity check narrowed: a cell line is marked (&#8776;) only when it stands apart from its own type, that is when the other cell lines of its subtype do look like their tissue. 50 cell lines carry the mark, down from 164. A subtype that as a whole resembles another tissue, such as cutaneous squamous cell carcinoma, is described without a mark.</li><li>PCA / UMAP: the rows of controls line up in shared columns with equal widths.</li></ul>
 <p><strong>v.92.64 (2026-12-01)</strong></p><ul><li>Literature use now says when the papers were counted (Europe PMC, November 2026) wherever the numbers are shown. PCA / UMAP: Copy all groups as a table also carries tissue, subtype, number of papers, literature use and cell banks.</li></ul>
 <p><strong>v.92.63 (2026-12-01)</strong></p><ul><li>Expression identity note reworded: a cell line whose gene expression is closest to another tissue is described as that (mark &#8776;, "closest to Head and Neck cell lines"), without saying it is not its own tissue. It is often a shared cell type, such as squamous cancers of different sites.</li></ul>
@@ -9431,7 +9432,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.66</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.67</a>
         </span>
     </div>
 
@@ -12421,7 +12422,7 @@
                 <div id="clbUmapToggleHint" class="mobile-hide" style="font-size:12px; color:var(--gray-500); margin-top:1px;">PCA or UMAP over the cell lines. The plot is drawn when this opens and again when a setting under Data changes.</div></div>
               <div class="clb-umap-row" style="margin:0 0 0 auto; flex-wrap:nowrap;">
                 <button id="clbUmapPngBtn" class="clb-umap-btn mobile-hide" title="Choose format, print size and resolution">Export image</button>
-                <button class="clb-umap-btn mobile-hide" onclick="app._copyUmapPlot()" title="Copy this as an image to the clipboard (with the loadings when they are shown), ready to paste into an email or slide">Copy</button>
+                <button id="clbUmapCopyImgBtn" class="clb-umap-btn mobile-hide" onclick="app._copyUmapMenu(this)" title="Copy this as an image to the clipboard, ready to paste into an email or slide. You choose what goes in: the plot, the loadings, the table of what stands out.">Copy</button>
                 <button class="clb-umap-btn mobile-hide" onclick="app._umapExportAI()" title="Download this plot as a file for a language model: every point with its coordinates, group and color, the loadings and the labels, plus a picture, so it can be explained or redrawn">Export for AI</button>
                 <button class="clb-umap-btn mobile-hide" onclick="app.openMethods('umap')" title="Write out how this plot was made, as a methods paragraph and as a plain walk-through">Methods</button>
                 <button id="clbUmapAaBtn" class="clb-umap-btn mobile-hide" title="Settings">Settings</button>
@@ -12879,7 +12880,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_66"></script>
+    <script src="app.js?v=v92_67"></script>
     <script src="tour.js?v=v92_58"></script>
 </body>
 </html>
