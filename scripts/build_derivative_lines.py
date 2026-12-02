@@ -15,11 +15,10 @@ A549_CRAF_KD). A suffix is only accepted when every token in it is recognised,
 so SK-N-SH is not filed as a derivative of SKN and HT-29 is not filed as a
 derivative of HT.
 
-Two kinds of change are distinguished, because they are not the same
-experiment: a line GROWN IN a drug until it survived it, and a line with a
-GENE KNOCKED DOWN in it. A549_CRAF_KD is the second kind, and describing it as
-a drug exposure (which an earlier version did, by keeping drugs and genes in
-one dictionary) is simply wrong.
+Two kinds of label are distinguished: a line named as adapted to a drug, and a
+line named as a gene knockdown. Both are read off the name and stated as
+"listed as", never as a verified fact: the derived lines were not drug
+screened, and a knockdown need not show at the mRNA level.
 
     python3 scripts/build_derivative_lines.py
 
@@ -111,16 +110,16 @@ def main():
             knockdown = "knocked down" in markers
             if knockdown and genes:
                 relationship = "gene-knockdown"
-                change = "had " + " and ".join(genes) + " knocked down"
-                changeShort = " and ".join(genes) + " knockdown"
+                change = "is listed as a " + " and ".join(genes) + " knockdown"
+                changeShort = "listed as a " + " and ".join(genes) + " knockdown"
             elif resistant and agents:
                 relationship = "drug-resistant"
-                change = "was grown in " + " and ".join(agents) + " until it survived it"
-                changeShort = "resistant to " + " and ".join(agents)
+                change = "is listed as adapted to " + " and ".join(agents)
+                changeShort = "listed as adapted to " + " and ".join(agents)
             else:
                 relationship = "derived"
-                change = "was derived under " + " and ".join(agents + genes)
-                changeShort = " and ".join(agents + genes)
+                change = "is listed as derived under " + " and ".join(agents + genes)
+                changeShort = "listed as derived under " + " and ".join(agents + genes)
             pairs.append({
                 "parent": parent,
                 "parentName": names[parent],
@@ -132,10 +131,11 @@ def main():
                 "change": change,
                 "changeShort": changeShort,
                 "note": (
-                    f"{names[cl]} is {names[parent]} that {change}. The same line "
-                    "twice, not two lines: a difference between them is what that "
-                    "change did, and anything they share is the background they "
-                    "both came from."
+                    f"{names[cl]} {change}, derived from {names[parent]}. The "
+                    "label comes from the DepMap name and is not verified here. "
+                    "The two are related cell lines, not a controlled "
+                    "before-and-after: a difference between them is not "
+                    "necessarily an effect of that change."
                 ),
             })
             break
