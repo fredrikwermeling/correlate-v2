@@ -52,6 +52,13 @@ toggle carried is still on the page (REPLACE_WITH in build_v1.py).
 `?.value || 'ge'`, and every other reference is null-guarded, so with the
 markup gone the analysis simply always runs on gene effect.
 
+## Usage trace
+
+`trace.js` and its script tag (`#usageTraceScript` in `index.html`). Off unless
+the page is opened once with `?trace`; records pressed controls and written
+notes in the browser for development. The build drops the tag and does not
+copy the file.
+
 ## Not yet decided
 
 Raised but not settled, so still in V2 and not marked:

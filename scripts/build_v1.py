@@ -39,6 +39,7 @@ REMOVE_LINES = [
     ("mutHeatmapBtn", "mutation analysis Heatmap button"),
     ("clbHeatmapBtn", "Cell Line Browser Heatmap button"),
     ("clbHelpHeatmap", "Cell Line Browser help line on the heatmap"),
+    ("usageTraceScript", "usage trace script tag (trace.js is not copied)"),
 ]
 
 # <span id=...> blocks (the network's Heatmap button and its menu).

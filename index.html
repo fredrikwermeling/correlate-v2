@@ -3194,6 +3194,9 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.92.85 (2026-12-04)</strong></p><ul>
+                    <li><strong>Usage trace for development.</strong> Off unless the page is opened once with <strong>?trace</strong> at the end of the address. It then records, in this browser only, which controls are pressed, and adds a <strong>Note</strong> button for written or dictated comments and a <strong>Save usage trace</strong> button. <strong>?trace=off</strong> ends it.</li>
+                </ul>
                 <p><strong>v.92.84 (2026-12-03)</strong></p><ul>
                     <li><b>Proteins can be entered where genes can.</b> A UniProt accession (<b>P04637</b>, also with an isoform number such as P04637-2) or entry name (<b>P53_HUMAN</b>) is recognized in the gene list and in every gene box, and offered as its gene (<i>TP53</i>) the same way a synonym is. Covers the reviewed human proteins in UniProt.</li>
                     <li><b>Gene Browser: the protein.</b> <b>About the gene</b> has a new <b>Protein</b> row with the recommended protein name and its UniProt accession and entry name.</li>
@@ -9470,7 +9473,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.84</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.85</a>
         </span>
     </div>
 
@@ -12924,7 +12927,8 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_84"></script>
+    <script src="app.js?v=v92_85"></script>
     <script src="tour.js?v=v92_58"></script>
+    <script id="usageTraceScript" src="trace.js?v=1"></script>
 </body>
 </html>

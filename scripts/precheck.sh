@@ -7,6 +7,7 @@
 cd "$(dirname "$0")/.." || exit 1
 node --check app.js || exit 1
 node --check tour.js || exit 1
+node --check trace.js || exit 1
 python3 scripts/data_version.py > /dev/null || { python3 scripts/data_version.py; exit 1; }
 node scripts/stat_check.js > /dev/null || { node scripts/stat_check.js; exit 1; }
 ESLINT=scripts/.lint/node_modules/eslint/bin/eslint.js
