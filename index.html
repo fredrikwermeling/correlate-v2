@@ -3194,6 +3194,9 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.92.90 (2026-12-07)</strong></p><ul>
+                    <li>Cell Line Browser: the cell line card shows all its details right away again, without the "More details" link</li>
+                </ul>
                 <p><strong>v.92.89 (2026-12-05)</strong></p><ul>
                     <li><b>Cutoff table: canceling no longer says "No network drawn".</b> Opened from Compare with a network already on screen, Cancel left that message in the sidebar although the network was still there. It now only appears when there really is no network.</li>
                 </ul>
@@ -9485,7 +9488,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.89</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.90</a>
         </span>
     </div>
 
@@ -12451,8 +12454,7 @@
               <button id="clbDetailCloseBtn" onclick="app.closeCellLineDetail()" style="display:none; width:100%; margin-bottom:8px; padding:7px; font-size:13px; font-weight:600; background:#f3f4f6; border:1px solid #d1d5db; border-radius:6px; color:#374151; cursor:pointer;">&#10005; Close</button>
               <button type="button" class="clb-detail-x" onclick="app.closeCellLineDetail()" title="Close the card">&times;</button>
               <div id="clbDetailTop"></div>
-              <a href="#" id="clbDetailMoreToggle" style="display:block; font-size:11px; color:var(--green-700); text-decoration:none; margin:-4px 0 8px;"></a>
-              <div id="clbDetailMore" style="display:none;">
+              <div id="clbDetailMore">
               <div id="clbDetailRest"></div>
               <div class="mobile-hide" style="display:flex; align-items:center; gap:6px; margin:8px 0 4px 0;">
                 <label style="font-size:11px; color:var(--gray-500); white-space:nowrap;">Show top</label>
@@ -12939,7 +12941,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_89"></script>
+    <script src="app.js?v=v92_90"></script>
     <script src="tour.js?v=v92_58"></script>
     <script id="usageTraceScript" src="trace.js?v=1"></script>
 </body>
