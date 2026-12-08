@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn the T1K result tables into web_data/hla_types.json for the app.
 
-Usage:  python3 build_web_data.py RESULTS_DIR [OUT.json]
+Usage:  python3 build_web_data.py RESULTS_DIR [OUT.json] [--partial]
 
 RESULTS_DIR holds <model>_<rna|dna>.tsv (hla_run.py). Per cell line and gene the file keeps the alleles
 called from RNA ("r") and from DNA ("d") at two-field resolution, each list sorted. A call needs quality
@@ -35,6 +35,8 @@ def read(tsv):
 
 
 def main():
+    partial = '--partial' in sys.argv
+    if partial: sys.argv.remove('--partial')
     src = sys.argv[1]
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'web_data', 'hla_types.json')
     by = {}
@@ -50,6 +52,7 @@ def main():
         'source': 'DepMap CCLE read files (s3://depmap-omics-ccle); T1K commit 9f09f4d; IPD-IMGT/HLA release 3.66.0',
         'built': date.today().isoformat(), 'minQuality': MIN_Q, 'genes': GENES, 'nRna': n['r'], 'nDna': n['d'], 'byCellLine': by,
     }
+    if partial: data['partial'] = True      # the run is still going; the app says so
     json.dump(data, open(out, 'w'), separators=(',', ':'))
     print(f'{len(by)} cell lines (RNA {n["r"]}, DNA {n["d"]}) -> {out}, {os.path.getsize(out) / 1024:.0f} KB')
 
