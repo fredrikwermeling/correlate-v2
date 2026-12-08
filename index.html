@@ -3194,6 +3194,9 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.92.96 (2026-12-08)</strong></p><ul>
+                    <li>Cell Line Browser: HLA type is now a filter menu after the literature menu (searchable, also without punctuation, for example drb10401), with an overview beside it where alleles are combined with Keep and Leave out. The typing of the cell lines is still in progress</li>
+                </ul>
                 <p><strong>v.92.95 (2026-12-08)</strong></p><ul>
                     <li>Cell Line Browser: new HLA types button in the filter row. The typing of the cell lines is in progress, and the alleles are listed there when it has finished</li>
                 </ul>
@@ -9503,7 +9506,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.95</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.96</a>
         </span>
     </div>
 
@@ -12350,6 +12353,10 @@
 
               <span class="clb-break"></span>
               <select id="clbAccessFilter" style="width:250px;" title="Filter by how often a cell line appears in papers (Europe PMC), or by which cell bank sells it (Cellosaurus). One pick of each kind can be active."><option value="">Literature use / cell bank...</option></select>
+              <div id="clbHlaFilterWrap" class="clb-pair">
+                <select id="clbHlaFilter" data-filter-placeholder="Search, for example DRB1*04:01 or drb10401" style="width:140px;" title="Keep cell lines that carry an HLA allele, or that express class II. One allele per gene can be active."><option value="">HLA type...</option></select>
+                <button id="clbHlaBtn" class="btn btn-outline btn-sm clb-icon-btn" type="button" title="HLA overview: every allele of a gene with the cell lines that carry it, and combinations of alleles to keep or leave out">&#9638;</button>
+              </div>
               <span class="clb-sep"></span>
               <div id="clbCollectionFilterWrap" class="clb-anchor">
                 <button id="clbCollectionBtn" class="btn btn-outline btn-sm" type="button" title="Pick or exclude quick filters (include/exclude, like the alteration grids)">Quick filters<span id="clbCollectionCount" style="color:#6b7280; font-weight:400; margin-left:5px;"></span></button>
@@ -12357,7 +12364,6 @@
               </div>
               <button id="clbCollectionsInfoBtn" class="btn btn-outline btn-sm clb-icon-btn" title="What each quick filter includes, and the rule used to decide membership">?</button>
               <span class="clb-sep"></span>
-              <button id="clbHlaBtn" class="btn btn-outline btn-sm mobile-hide" type="button" title="HLA class I and class II alleles of the cell lines: pick an allele to list the cell lines that carry it">HLA types</button>
               <button id="clbCustomCLBtn" class="btn btn-outline btn-sm mobile-hide" type="button" title="Restrict the list to a specific set of cell lines you paste in">Custom cell lines<span id="customCLFilterCountCLB" style="color:#6b7280; font-weight:400; margin-left:5px;"></span></button>
 
               <!-- Always present, like the scatter's: the row stays put whether
@@ -12975,7 +12981,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_95"></script>
+    <script src="app.js?v=v92_96"></script>
     <script src="tour.js?v=v92_58"></script>
     <script id="usageTraceScript" src="trace.js?v=1"></script>
 </body>
