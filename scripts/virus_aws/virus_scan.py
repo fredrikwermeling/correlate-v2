@@ -70,18 +70,24 @@ def load_index():
     refs = json.load(open(os.path.join(HERE, 'references.json')))['references']
     keys, lens, allc, allv, allp = [], [], [], [], []
     for vi, r in enumerate(refs):
-        lines = open(os.path.join(HERE, 'refs', f"{r['key']}.fa")).read().split('\n')
-        seq = ''.join(lines[1:]).encode()
-        fw = _ASCII[np.frombuffer(seq, np.uint8)]
-        rc = np.where(fw == 255, 255, 3 - fw)[::-1].astype(np.uint8)
-        L = len(fw)
-        for strand, arr in ((0, fw), (1, rc)):
-            c, ok = _kmers(arr)
-            pos = np.arange(len(c))
-            if strand:
-                pos = L - K - pos
-            allc.append(c[ok]); allv.append(np.full(ok.sum(), vi, np.int16)); allp.append(pos[ok].astype(np.int32))
-        keys.append(r['key']); lens.append(L)
+        # Other genotypes of the same virus share its index: same virus id, positions scaled
+        # onto the main genome, so a k-mer common to two genotypes still counts for the virus.
+        L0 = None
+        for name in [r['key']] + [x['file'] for x in r.get('extra', [])]:
+            lines = open(os.path.join(HERE, 'refs', f"{name}.fa")).read().split('\n')
+            seq = ''.join(lines[1:]).encode()
+            fw = _ASCII[np.frombuffer(seq, np.uint8)]
+            rc = np.where(fw == 255, 255, 3 - fw)[::-1].astype(np.uint8)
+            L = len(fw)
+            L0 = L0 or L
+            for strand, arr in ((0, fw), (1, rc)):
+                c, ok = _kmers(arr)
+                pos = np.arange(len(c))
+                if strand:
+                    pos = L - K - pos
+                pos = np.minimum(pos * L0 // L, L0 - 1)
+                allc.append(c[ok]); allv.append(np.full(ok.sum(), vi, np.int16)); allp.append(pos[ok].astype(np.int32))
+        keys.append(r['key']); lens.append(L0)
     codes = np.concatenate(allc); vid = np.concatenate(allv); pos = np.concatenate(allp)
     order = np.argsort(codes, kind='stable')
     codes, vid, pos = codes[order], vid[order], pos[order]

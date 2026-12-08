@@ -16,6 +16,8 @@ EFETCH = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&i
 def main():
     refs = json.load(open(os.path.join(HERE, 'references.json')))['references']
     os.makedirs(os.path.join(HERE, 'refs'), exist_ok=True)
+    # Extra genomes of the same virus (other genotypes) are fetched as files of their own.
+    refs = refs + [{'key': x['file'], 'acc': x['acc']} for r in refs for x in r.get('extra', [])]
     for r in refs:
         path = os.path.join(HERE, 'refs', f"{r['key']}.fa")
         if os.path.exists(path) and os.path.getsize(path) > 1000:

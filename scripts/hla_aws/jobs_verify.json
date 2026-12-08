@@ -1,0 +1,37 @@
+[
+{
+"model_id": "ACH-000124",
+"name": "OCI-LY-19",
+"kind": "dna",
+"url": "https://depmap-omics-ccle.s3.us-east-1.amazonaws.com/data/wes/bam/CDS-1yfqHI.hg38.bam",
+"gb": 8.2,
+"genome": "hg38",
+"idx": "https://depmap-omics-ccle.s3.us-east-1.amazonaws.com/data/wes/bai/CDS-1yfqHI.hg38.bai"
+},
+{
+"model_id": "ACH-000654",
+"name": "Raji",
+"kind": "rna",
+"url": "https://depmap-omics-ccle.s3.us-east-1.amazonaws.com/data/rna/bam/G27519.Raji.2.bam",
+"gb": 19.2,
+"genome": "hg19"
+},
+{
+"model_id": "ACH-000654",
+"name": "Raji",
+"kind": "dna",
+"url": "https://depmap-omics-ccle.s3.us-east-1.amazonaws.com/data/wgs/cram/CDS-5zJjfk.cram",
+"gb": 16.7,
+"genome": "hg38",
+"idx": "https://depmap-omics-ccle.s3.us-east-1.amazonaws.com/data/wgs/crai/CDS-5zJjfk.crai"
+},
+{
+"model_id": "ACH-000754",
+"name": "L-428",
+"kind": "dna",
+"url": "https://depmap-omics-ccle.s3.us-east-1.amazonaws.com/data/wgs/cram/CDS-w7F1xe.cram",
+"gb": 19.0,
+"genome": "hg38",
+"idx": "https://depmap-omics-ccle.s3.us-east-1.amazonaws.com/data/wgs/crai/CDS-w7F1xe.crai"
+}
+]

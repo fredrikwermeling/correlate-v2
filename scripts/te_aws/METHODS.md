@@ -1,7 +1,7 @@
 # Methods: retroelement transcription across the CCLE panel
 
-Draft methods text and the parameter record behind it. Numbers marked
-**[pending]** are filled in when the full run completes.
+Methods text and the parameter record behind it. The full run was completed on
+2026-08-15; its results are at the end.
 
 ## Data source
 

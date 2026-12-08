@@ -1,0 +1,7 @@
+hlaidx/*.fa
+results/
+tmp/
+ref/
+T1K/
+*.log
+hla_results.tar.gz
