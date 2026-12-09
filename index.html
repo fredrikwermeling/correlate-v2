@@ -3197,6 +3197,10 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.92.98 (2026-12-09)</strong></p><ul>
+                    <li><b>Correlation scatter: functional loss filter.</b> A Functional loss menu sits under the hotspot filter, with its own grid button. Several picks can be combined, as in the Cell Line Browser.</li>
+                    <li><b>Correlation scatter: Color by functional loss.</b> Color by has a Functional loss choice: pick a tumor suppressor and the cell lines are colored as lost or intact.</li>
+                </ul>
                 <p><strong>v.92.97 (2026-12-09)</strong></p><ul>
                     <li><b>Cell Line Browser, Functional loss menu.</b> A line at the top of the menu says what functional loss is. Several picks can now be combined (for example PTEN lost and CDKN2A lost); pick one again to remove it.</li>
                     <li><b>Literature use / cell bank menu.</b> Several picks can be active. Picks of one kind are alternatives, so ATCC and DSMZ keeps the cell lines sold by either.</li>
@@ -9514,7 +9518,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.97</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.92.98</a>
         </span>
     </div>
 
@@ -10493,6 +10497,7 @@
                                     <button type="button" class="btn btn-sm btn-outline" data-color-by="subtype" title="Color by subtype (the 8 largest at first; Groups picks others)">Subtype</button>
                                     <button type="button" class="btn btn-sm btn-outline" data-color-by="disease" title="Color by disease (the 8 largest at first; Groups picks others)">Disease</button>
                                     <button type="button" class="btn btn-sm btn-outline" data-color-by="medium" title="Color by culture medium">Medium</button>
+                                    <button type="button" class="btn btn-sm btn-outline" data-color-by="lof" title="Color by whether a tumor suppressor is functionally lost in the cell line">Functional loss</button>
                                     <button type="button" class="btn btn-sm btn-outline" data-color-by="gene" title="Color each point by a gene's gene effect, mRNA expression or copy number in that cell line">Gene</button>
                                 </div>
                                 <select id="colorByCategory" class="form-control" style="display:none;">
@@ -10503,6 +10508,9 @@
                                     <option value="medium">By culture medium</option>
                                     <option value="gene">By a gene</option>
                                 </select>
+                                <span id="colorByLofRow" style="display:none; align-items:center; gap:4px;">
+                                    <select id="colorByLofGene" class="form-control" data-menu-note="Functional loss: a tumor suppressor that no longer works in the cell line, through a deep deletion, a loss-of-function mutation or silenced expression (DepMap call)." style="width:170px; font-size:11px; padding:2px 6px;" title="The tumor suppressor to color by: lost or intact in each cell line"><option value="">Tumor suppressor...</option></select>
+                                </span>
                                 <!-- Color by a gene: a continuous scale, its own key beside the plot. -->
                                 <span id="colorByGeneRow" style="display:none; align-items:center; gap:4px;">
                                     <input type="text" id="colorByGene" class="form-control" placeholder="Gene" autocomplete="off" style="width:90px; font-size:11px; padding:2px 6px;">
@@ -10577,6 +10585,10 @@
                                 <option value="1+2" selected>Mutated (1+2)</option><option value="1">Only 1 mut</option><option value="2">Only 2 mut</option><option value="0">Only WT (0)</option>
                             </select>
 <button id="scatterGridHotspotBtn" class="btn btn-outline btn-sm clb-icon-btn" type="button" title="Mutation grid for the cell lines shown, click a gene to require it mutated or wild-type">&#9638;</button>
+                            <div id="scatterLofRow" style="display:flex; align-items:center; gap:4px; margin-top:5px;">
+                                <select id="scatterLofFilter" class="form-control" data-menu-note="Functional loss: a tumor suppressor that no longer works in the cell line, through a deep deletion, a loss-of-function mutation or silenced expression (DepMap call). Pick several to combine them; pick one again to remove it." style="flex:1; min-width:0; font-size:10px; padding:2px 4px;" title="Keep cell lines where a tumor suppressor is functionally lost, or intact. Several picks can be active."><option value="">Functional loss...</option></select>
+                                <button id="scatterGridLofBtn" class="btn btn-outline btn-sm clb-icon-btn" type="button" title="Functional loss grid for the cell lines shown, click a gene to require it lost or intact">&#9638;</button>
+                            </div>
                         </div>
                         <div class="control-box-compact" id="scatterCnFilterBox" style="display: none; overflow: visible;">
                             <span class="control-label" style="font-size:9px;">CN amp/del Filter</span>
@@ -12989,7 +13001,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v92_97"></script>
+    <script src="app.js?v=v92_98"></script>
     <script src="tour.js?v=v92_58"></script>
     <script id="usageTraceScript" src="trace.js?v=1"></script>
 </body>
