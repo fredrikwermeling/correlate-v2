@@ -3225,6 +3225,10 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.93.11 (2026-12-10)</strong></p><ul>
+                    <li>Sequence viewer: a click on the sequence no longer switches between the DNA and the protein view. The DNA and protein link works only with "protein below" ticked</li>
+                    <li>Sequence viewer: the red marks are called hotspot mutation in the key</li>
+                </ul>
                 <p><strong>v.93.10 (2026-12-10)</strong></p><ul>
                     <li>Cell Line Browser: sort by growth in culture (adherent, suspension, mixed), and two new quick filters, Adherent in culture and Suspension in culture</li>
                     <li>Cell line card and Wiki: the summary says whether the cell line grows adherent or in suspension</li>
@@ -9598,7 +9602,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.10</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.11</a>
         </span>
     </div>
 
@@ -13080,7 +13084,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v93_10"></script>
+    <script src="app.js?v=v93_11"></script>
     <script src="tour.js?v=v92_58"></script>
     <script id="usageTraceScript" src="trace.js?v=1"></script>
 </body>
