@@ -78,9 +78,9 @@ DNA calls:
 
 | Gene | Compared | Identical | Compatible | Conflicting |
 |---|---|---|---|---|
-| HLA-A | 570 | 491 (86%) | 50 (9%) | 29 (5%) |
-| HLA-B | 569 | 439 (77%) | 55 (10%) | 75 (13%) |
-| HLA-C | 568 | 442 (78%) | 74 (13%) | 52 (9%) |
+| HLA-A | 570 | 495 (87%) | 50 (9%) | 25 (4%) |
+| HLA-B | 569 | 445 (78%) | 54 (9%) | 70 (12%) |
+| HLA-C | 568 | 456 (80%) | 68 (12%) | 44 (8%) |
 | HLA-DRB1 | 254 | 109 (43%) | 31 (12%) | 114 (45%) |
 | HLA-DQA1 | 171 | 47 (27%) | 21 (12%) | 103 (60%) |
 | HLA-DQB1 | 227 | 105 (46%) | 42 (19%) | 80 (35%) |
@@ -91,12 +91,12 @@ RNA calls:
 
 | Gene | Compared | Identical | Compatible | Conflicting |
 |---|---|---|---|---|
-| HLA-A | 565 | 502 (89%) | 38 (7%) | 25 (4%) |
-| HLA-B | 496 | 301 (61%) | 106 (21%) | 89 (18%) |
-| HLA-C | 559 | 367 (66%) | 150 (27%) | 42 (8%) |
+| HLA-A | 565 | 511 (90%) | 38 (7%) | 16 (3%) |
+| HLA-B | 496 | 308 (62%) | 109 (22%) | 79 (16%) |
+| HLA-C | 559 | 379 (68%) | 148 (26%) | 32 (6%) |
 | HLA-DRB1 | 147 | 73 (50%) | 49 (33%) | 25 (17%) |
-| HLA-DQA1 | 64 | 33 (52%) | 11 (17%) | 20 (31%) |
-| HLA-DQB1 | 128 | 61 (48%) | 37 (29%) | 30 (23%) |
+| HLA-DQA1 | 64 | 34 (53%) | 11 (17%) | 19 (30%) |
+| HLA-DQB1 | 128 | 69 (54%) | 35 (27%) | 24 (19%) |
 | HLA-DPA1 | 26 | 23 (88%) | 2 (8%) | 1 (4%) |
 | HLA-DPB1 | 48 | 36 (75%) | 11 (23%) | 1 (2%) |
 
@@ -104,8 +104,19 @@ The agreement is lower than in the four-cell-line pilot. Three observations qual
 
 - *The published source matters.* Most published typings (for 588 cell lines) come from one
   RNA-seq study (Scholtalbers J et al. 2015). For class I, the DNA calls conflict with that study
-  in 10% of comparisons and with all other sources in 13%. For class II they conflict with that
+  in 9% of comparisons and with all other sources in 11%. For class II they conflict with that
   study in 61% of 466 comparisons, but with the other sources in 16% of 378.
+- *Rare alleles.* The genotyper sometimes picks a rarely seen allele that differs by a base or two
+  from a common one (B\*35:429 for B\*35:01). An allele was treated as rare when its second field
+  is 100 or more or it carries an expression suffix (N, Q, L). 238 calls were rare. Each was
+  compared, over the coding sequence, with every common allele of its gene (second field below
+  100, called in at least five cell lines of this run). Where the nearest common allele was at most
+  three bases away (128 calls) it is reported instead, and the data file records what was typed;
+  in the comparison above such a replacement equaled a published allele in 82% (DNA) and 92% (RNA)
+  of the cases that could be checked. The other 110 calls, further from every common allele
+  (replacement would have matched in 50 to 65%), are kept as typed and flagged as uncertain. The
+  tables here are after this step; before it, class I DNA calls were identical in 80% and
+  conflicting in 9%.
 - *Most conflicts are in the second field.* With alleles reduced to their group (A\*02 instead of
   A\*02:01), the DNA calls conflict with a published typing in 1% (HLA-A), 7% (HLA-B) and 2%
   (HLA-C) of comparisons. A typical case is a rare allele of the right group, such as B\*35:429
@@ -117,18 +128,18 @@ The agreement is lower than in the four-cell-line pilot. Three observations qual
 
 | Gene | Compared | Identical | Compatible | Conflicting |
 |---|---|---|---|---|
-| HLA-A | 699 | 610 (87%) | 77 (11%) | 12 (2%) |
-| HLA-B | 617 | 409 (66%) | 125 (20%) | 83 (13%) |
-| HLA-C | 689 | 493 (72%) | 173 (25%) | 23 (3%) |
-| HLA-DRB1 | 348 | 192 (55%) | 132 (38%) | 24 (7%) |
+| HLA-A | 699 | 618 (88%) | 75 (11%) | 6 (1%) |
+| HLA-B | 617 | 420 (68%) | 125 (20%) | 72 (12%) |
+| HLA-C | 689 | 514 (75%) | 166 (24%) | 9 (1%) |
+| HLA-DRB1 | 348 | 193 (55%) | 131 (38%) | 24 (7%) |
 | HLA-DQA1 | 154 | 81 (53%) | 54 (35%) | 19 (12%) |
-| HLA-DQB1 | 282 | 114 (40%) | 145 (51%) | 23 (8%) |
-| HLA-DPA1 | 382 | 297 (78%) | 61 (16%) | 24 (6%) |
-| HLA-DPB1 | 277 | 187 (68%) | 68 (25%) | 22 (8%) |
+| HLA-DQB1 | 282 | 118 (42%) | 153 (54%) | 11 (4%) |
+| HLA-DPA1 | 382 | 302 (79%) | 65 (17%) | 15 (4%) |
+| HLA-DPB1 | 277 | 189 (68%) | 68 (25%) | 20 (7%) |
 
 Compatible here mostly means RNA shows one of the two alleles found in DNA, as expected when one
 allele is not transcribed. At allele-group level the two conflict in 0% (HLA-A), 3% (HLA-B), 0%
-(HLA-C), 4% (DRB1), 4% (DQA1), 1% (DQB1), 3% (DPA1) and 8% (DPB1) of comparisons.
+(HLA-C), 4% (DRB1), 4% (DQA1), 1% (DQB1), 3% (DPA1) and 7% (DPB1) of comparisons.
 
 **How to read a call.** The allele group is reliable. The second field is uncertain in roughly
 one gene call in ten, most often for HLA-B, and should be confirmed before an experiment depends
