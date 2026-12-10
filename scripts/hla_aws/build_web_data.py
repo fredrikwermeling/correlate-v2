@@ -12,7 +12,8 @@ Rare alleles. T1K sometimes picks a rarely seen allele that differs by a base or
 (B*35:429 for B*35:01). An allele counts as rare when its second field is 100 or more or it carries an
 expression suffix (N, Q, L ...). It is replaced by the nearest common allele of the same gene (second field
 below 100, called in at least MIN_COMMON cell lines of this run) when their coding sequences differ by at
-most MAX_DIST bases; "adj" then records what was typed ({source: {gene: {reported: typed}}}). A rare allele
+most MAX_DIST bases; "adj" then records what was typed ({source: {gene: {reported: typed}}}), and "merged"
+lists the genes where that left one allele where two were typed. A rare allele
 further than that from every common one is kept as typed and its gene listed under "rare".
 """
 import difflib, glob, gzip, json, os, re, sys
@@ -107,17 +108,20 @@ def main():
                 for al in als:
                     nr = nearest(g, al) if is_rare(al) else None
                     if nr and nr[1] <= MAX_DIST:
-                        e.setdefault('adj', {}).setdefault(k, {}).setdefault(g, {})[nr[0]] = al; kept.append(nr[0]); n_adj += 1
+                        m = e.setdefault('adj', {}).setdefault(k, {}).setdefault(g, {})
+                        m[nr[0]] = m[nr[0]] + ' / ' + al if nr[0] in m and al not in m[nr[0]].split(' / ') else al
+                        kept.append(nr[0]); n_adj += 1
                     else:
                         kept.append(al)
                         if is_rare(al):
                             if g not in e.setdefault('rare', {}).setdefault(k, []): e['rare'][k].append(g)
                             n_far += 1
+                if len(set(kept)) < len(set(als)): e.setdefault('merged', {}).setdefault(k, []).append(g)
                 e[k][g] = sorted(set(kept))
     print(f'rare alleles: {n_adj} calls reported as the nearest common allele, {n_far} kept as typed')
     n = {k: sum(1 for e in by.values() if k in e) for k in 'rd'}
     data = {
-        '_description': 'HLA class I and class II alleles of the cell lines, typed for Correlate from the public DepMap CCLE reads of the HLA region with T1K. Per cell line: r = alleles called from RNA-seq, d = from DNA (WGS or WES), per gene at two-field resolution (A: ["02:01", "03:01"] means A*02:01 and A*03:01). One allele listed = one allele observed (homozygous, or one haplotype lost or not expressed). amb = genes where equally supported alleles differed at two-field level; the first is listed. adj = rare alleles reported as the nearest common allele (at most 3 coding bases apart), as {source: {gene: {reported: typed}}}. rare = genes with a rare allele kept as typed because no common allele is that close; treat it as uncertain.',
+        '_description': 'HLA class I and class II alleles of the cell lines, typed for Correlate from the public DepMap CCLE reads of the HLA region with T1K. Per cell line: r = alleles called from RNA-seq, d = from DNA (WGS or WES), per gene at two-field resolution (A: ["02:01", "03:01"] means A*02:01 and A*03:01). One allele listed = one allele observed (homozygous, or one haplotype lost or not expressed). amb = genes where equally supported alleles differed at two-field level; the first is listed. adj = rare alleles reported as the nearest common allele (at most 3 coding bases apart), as {source: {gene: {reported: typed}}}. merged = genes where a replacement left one allele where two were typed. rare = genes with a rare allele kept as typed because no common allele is that close; treat it as uncertain.',
         'source': 'DepMap CCLE read files (s3://depmap-omics-ccle); T1K commit 9f09f4d; IPD-IMGT/HLA release 3.66.0',
         'built': date.today().isoformat(), 'minQuality': MIN_Q, 'genes': GENES, 'nRna': n['r'], 'nDna': n['d'], 'byCellLine': by,
     }

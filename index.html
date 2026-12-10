@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="data-version" content="844ef63850">
+    <meta name="data-version" content="3d943a7662">
     <title>Correlate V2</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -3228,6 +3228,13 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.93.18 (2026-12-10)</strong></p><ul>
+                    <li>HLA types: Only now also requires that RNA shows no second allele; the panel keeps at most two alleles per gene; the class II expression filter that came with a class II pick leaves with the last one; the Wiki notes equally supported alternatives and merged calls</li>
+                    <li>Reopened figures keep the kind of each alteration filter (functional loss, fusion, copy number), and a reopened browser grid waits for expression-based filters</li>
+                    <li>Mutation analysis Inspect: a removed tissue, subtype or disease filter now applies to the compare views too</li>
+                    <li>Links with a synonym or a protein ID (#gene=, #genes=) resolve to the gene</li>
+                    <li>Sequence viewer: a selection survives scrolling; a search without letters finds nothing instead of everything; typing after Discard edits lands where you are; Esc closes only the top window; the GenBank date is valid in every month</li>
+                </ul>
                 <p><strong>v.93.17 (2026-12-10)</strong></p><ul>
                     <li>Sequence viewer: Export image and Copy image, giving the sequence as shown with its colors, marks and the protein below</li>
                     <li>Sequence viewer: the key lists inserted and deleted only when the sequence has them</li>
@@ -9628,7 +9635,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.17</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.18</a>
         </span>
     </div>
 
@@ -13115,7 +13122,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v93_17"></script>
+    <script src="app.js?v=v93_18"></script>
     <script src="tour.js?v=v92_58"></script>
     <script id="usageTraceScript" src="trace.js?v=1"></script>
 </body>
