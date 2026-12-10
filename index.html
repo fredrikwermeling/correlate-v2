@@ -1895,7 +1895,7 @@
         #gbSeqModal .sq-pam { background:#fed7aa; color:#7c2d12; font-weight:700; }
         #gbSeqModal .sq-cutm { display:inline-block; width:0; height:18px; border-left:2px solid #dc2626; vertical-align:-4px; }
         #gbSeqModal .sq-mut { position:relative; color:#b91c1c; font-weight:700; }
-        #gbSeqModal .sq-mut::before { content:'*'; position:absolute; left:0; right:0; top:-10px; text-align:center; color:#dc2626; font-weight:800; font-size:14px; line-height:1; }
+        #gbSeqModal .sq-mut::before { content:'*'; position:absolute; left:0; right:0; top:-5px; height:10px; overflow:visible; text-align:center; color:#dc2626; font-weight:800; font-size:12px; line-height:10px; }
         #gbSeqModal .sq-mutk { color:#b91c1c; font-weight:700; background:#fef2f2; }
         /* Exon junctions and the 10-base gaps were heavy enough to crowd the sequence: lighter lines, narrower gaps. */
         #gbSeqModal .sq-jn { border-left:1.5px solid #6ba544; }
@@ -3212,6 +3212,9 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.93.4 (2026-12-10)</strong></p><ul>
+                    <li><b>Sequence viewer: the * marks sit closer to their base</b>, so they no longer overlap the row above.</li>
+                </ul>
                 <p><strong>v.93.3 (2026-12-10)</strong></p><ul>
                     <li><b>Sequence viewer: sgRNA search.</b> Tick sgRNA and type a 20-base spacer. Matches on either strand are shaded as the spacer, with their NGG PAM and the expected cut site (3 bases from the PAM) marked. PAM and cut site are on by default and can be turned off.</li>
                     <li><b>Sequence viewer: * marks.</b> Select bases and press Mark * to put a star above them, for example a point mutation. Press it again on the same selection to remove it; Clear marks removes them all. The stars follow the bases through the view and are kept while the view is open.</li>
@@ -9553,7 +9556,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.3</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.4</a>
         </span>
     </div>
 
@@ -13033,7 +13036,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v93_3"></script>
+    <script src="app.js?v=v93_4"></script>
     <script src="tour.js?v=v92_58"></script>
     <script id="usageTraceScript" src="trace.js?v=1"></script>
 </body>
