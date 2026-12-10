@@ -3203,6 +3203,9 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.93.2 (2026-12-10)</strong></p><ul>
+                    <li><b>Correlation plot: a "&rarr; mRNA" button puts the X gene on Y as mRNA.</b> One click compares a gene with its own expression. The button sits beside the swap button and is active once the X box holds a gene.</li>
+                </ul>
                 <p><strong>v.93.1 (2026-12-09)</strong></p><ul>
                     <li>PCA / UMAP, Download table: the "In ATCC" column is removed. The cell banks of each cell line are still listed in "Cell banks" and "Catalog numbers".</li>
                 </ul>
@@ -9535,7 +9538,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.1</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.2</a>
         </span>
     </div>
 
@@ -10475,6 +10478,7 @@
                                     
                                 </select>
                                 <button class="btn btn-outline btn-sm" id="inspectSwapAxes" style="font-size: 11px; padding: 2px 6px; min-width: 26px;" title="Swap X and Y axes (gene names + data types)">&#8644;</button>
+                                <button class="btn btn-outline btn-sm mobile-hide" id="inspectCopyXmRNA" disabled style="font-size: 10px; padding: 2px 6px; white-space: nowrap;" title="Put the X gene on Y as mRNA, to compare the gene with its own expression">&#8594; mRNA</button>
                                 <input type="text" id="inspectGeneY" class="form-control" style="flex: 1 1 70px; min-width: 60px; font-size: 12px; padding: 3px 8px;" placeholder="Y gene">
                                 <select id="yAxisDataType" title="What this axis measures: GE = CRISPR gene effect (Chronos), mRNA = bulk RNA-seq expression (log2 TPM+1), CN = copy number" style="font-size: 10px; padding: 1px 4px; border: 1px solid #ddd; border-radius: 4px; background: #fff;">
                                     <option value="ge">GE</option>
@@ -13014,7 +13018,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v93_1"></script>
+    <script src="app.js?v=v93_2"></script>
     <script src="tour.js?v=v92_58"></script>
     <script id="usageTraceScript" src="trace.js?v=1"></script>
 </body>
