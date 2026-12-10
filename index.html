@@ -3225,6 +3225,9 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.93.16 (2026-12-10)</strong></p><ul>
+                    <li>Sequence viewer: with the protein shown below, a mark appears on the residue at once, the clicked codon stays selected and a second press on Mark * removes the mark</li>
+                </ul>
                 <p><strong>v.93.15 (2026-12-10)</strong></p><ul>
                     <li>HLA types: a rare allele within three bases of a common one is now reported as the common allele; the Wiki shows what was typed and flags rare alleles that were kept</li>
                     <li>Sequence viewer: Mark * also works on a clicked codon when the protein is shown below; search options are dimmed until there is a search</li>
@@ -9618,7 +9621,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.15</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.16</a>
         </span>
     </div>
 
@@ -13105,7 +13108,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v93_15"></script>
+    <script src="app.js?v=v93_16"></script>
     <script src="tour.js?v=v92_58"></script>
     <script id="usageTraceScript" src="trace.js?v=1"></script>
 </body>
