@@ -3228,6 +3228,12 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.93.19 (2026-12-10)</strong></p><ul>
+                    <li>Cutoff table: Cancel leaves the network and its settings as they were; Enter on Cancel cancels, Enter on a row draws that row</li>
+                    <li>Cell Line Browser: search finds names typed with or without punctuation (MDA-MB-231); quick filter counts treat literature use and cell bank picks as alternatives; Top / bottom is offered for measured sorts only</li>
+                    <li>Compilation: Shift-click opens the cell line without also changing the highlights</li>
+                    <li>Export for AI: growth in culture per cell line, the gene effect grouping named as shown, and a note that HLA types are not in the file</li>
+                </ul>
                 <p><strong>v.93.18 (2026-12-10)</strong></p><ul>
                     <li>HLA types: Only now also requires that RNA shows no second allele; the panel keeps at most two alleles per gene; the class II expression filter that came with a class II pick leaves with the last one; the Wiki notes equally supported alternatives and merged calls</li>
                     <li>Reopened figures keep the kind of each alteration filter (functional loss, fusion, copy number), and a reopened browser grid waits for expression-based filters</li>
@@ -3309,7 +3315,7 @@
                 <p><strong>v.92.100 (2026-12-09)</strong></p><ul>
                     <li><b>Cell Line Browser filter row.</b> Text boxes and menus now use the same font, text color and text position, so "Functional loss", "HLA type" and "Literature use / cell bank" look like "Hotspot gene" next to them.</li>
                     <li>The literature use and cell bank lists say when they were read (as of November 2026), since paper counts and catalogs change.</li>
-                    <li><b>Correlation scatter.</b> Coloring by functional loss moved into Color by, Gene: type a tumor suppressor and choose "Functional loss" as the type. Suggest lists the tumor suppressors that have a call. The functional loss filter has the same width and white ground as the hotspot box.</li>
+                    <li><b>Correlation scatter.</b> Coloring by functional loss moved into Color by, Gene: type a tumor suppressor and choose "Functional loss" as the type. Suggest lists the tumor suppressors that have a call. The functional loss filter has the same width and white background as the hotspot box.</li>
                 </ul>
                 <p><strong>v.92.99 (2026-12-09)</strong></p><ul>
                     <li>The fusion filter box is now labeled "Fusion gene" in every view.</li>
@@ -3351,7 +3357,7 @@
                     <li><b>Network: the "Built on" tag sits in the lower right corner.</b> It used to share the upper right corner with the Full page button, where it could cover the top genes.</li>
                 </ul>
                 <p><strong>v.92.87 (2026-12-05)</strong></p><ul>
-                    <li><b>Cutoff table: the suggestion means something.</b> Compare used to mark the cutoff already in use as Suggested. The table now states the recommended range, 0.3 to 0.5, above the list, and a row is only marked (Suggested for a readable figure) when the current cutoff gives too many correlations to draw.</li>
+                    <li><b>Cutoff table: clearer suggestion.</b> Compare used to mark the cutoff already in use as Suggested. The table now states the recommended range, 0.3 to 0.5, above the list, and a row is only marked (Suggested for a readable figure) when the current cutoff gives too many correlations to draw.</li>
                 </ul>
                 <p><strong>v.92.86 (2026-12-05)</strong></p><ul>
                     <li><b>With Stats: your own column names.</b> The two value columns no longer have to be LFC and FDR. Name them in the first row of the pasted table (for example Gene, Z score, Rank), or pick the columns of an uploaded file, and the network uses those names in the label and color settings, the node labels, the hover box, the color key, the Clusters table and the exports. One value column is enough. The color scale of the second column is made for values between 0 and 1, such as a p-value or FDR, so with other values that color choice is grayed out; put a value you want to color by in the first column.</li>
@@ -9635,7 +9641,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.18</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.19</a>
         </span>
     </div>
 
@@ -13122,7 +13128,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v93_18"></script>
+    <script src="app.js?v=v93_19"></script>
     <script src="tour.js?v=v92_58"></script>
     <script id="usageTraceScript" src="trace.js?v=1"></script>
 </body>
