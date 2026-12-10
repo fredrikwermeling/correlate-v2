@@ -3225,6 +3225,9 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.93.13 (2026-12-10)</strong></p><ul>
+                    <li>HLA types: an Only button beside Keep and Leave out, for cell lines where the allele is the single one found for its gene (homozygous, or the other copy lost)</li>
+                </ul>
                 <p><strong>v.93.12 (2026-12-10)</strong></p><ul>
                     <li>Growth in culture (adherent, suspension, mixed) can color the points of the correlation plot (Color by: Growth) and group the gene effect plot (By growth)</li>
                     <li>HLA type filter: a class II pick also keeps only the cell lines that express class II. The added filter shows among the active filters and can be removed</li>
@@ -9607,7 +9610,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.12</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.13</a>
         </span>
     </div>
 
@@ -13094,7 +13097,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v93_12"></script>
+    <script src="app.js?v=v93_13"></script>
     <script src="tour.js?v=v92_58"></script>
     <script id="usageTraceScript" src="trace.js?v=1"></script>
 </body>
