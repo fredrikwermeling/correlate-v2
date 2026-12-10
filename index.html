@@ -3225,6 +3225,13 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.93.10 (2026-12-10)</strong></p><ul>
+                    <li>Cell Line Browser: sort by growth in culture (adherent, suspension, mixed), and two new quick filters, Adherent in culture and Suspension in culture</li>
+                    <li>Cell line card and Wiki: the summary says whether the cell line grows adherent or in suspension</li>
+                    <li>HLA type filter: a gene takes two alleles, to find cell lines that carry both; picking a chosen allele again removes it</li>
+                    <li>Mutation analysis, Inspect: a tissue, subtype or disease carried over from the analysis can be removed or changed in the popout (Remove this filter did nothing)</li>
+                    <li>Cell Line Browser: the Videos button opens the walkthrough video of the browser</li>
+                </ul>
                 <p><strong>v.93.9 (2026-12-10)</strong></p><ul>
                     <li>HLA types: the class II lists show only the cell lines that express class II unless you clear the box; the box no longer filters the Cell Line Browser</li>
                     <li>HLA types: the second box counts the cell lines left by the other filters of the browser, not by the HLA picks made in the panel</li>
@@ -9591,7 +9598,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.9</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.10</a>
         </span>
     </div>
 
@@ -12372,7 +12379,7 @@
           <div style="margin-left:auto; display:flex; align-items:center; gap:6px;">
             <button id="clbVirusBtn" class="btn btn-outline btn-sm mobile-hide" title="Overview of the viral RNA scan: which cell lines carry viral RNA in their RNA-seq data, beside the Cellosaurus virus records">Viral RNA</button>
             <button onclick="app.copyPopoutLink()" class="btn btn-outline btn-sm mobile-hide" title="Copy a web address that opens the Cell Line Browser directly">Copy link</button>
-            <a href="https://www.youtube.com/playlist?list=PLMi32HfIxGaM" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm mobile-hide" style="text-decoration:none;" title="Short videos that show how to use the app (YouTube)">Videos</a>
+            <a href="https://www.youtube.com/watch?v=tTvF0OWod7o&amp;list=PLMi32HfIxGaM" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm mobile-hide" style="text-decoration:none;" title="A video that walks through the Cell Line Browser, with the rest of the video series beside it (YouTube)">Videos</a>
             <button id="clbInfoBtn" class="btn btn-outline btn-sm clb-icon-btn" title="How the Cell Line Browser works: the filters, sorts, quick filters, symbols, warnings and where each piece of data comes from">?</button>
             <button id="clbExportMenuBtn" class="btn btn-outline btn-sm mobile-hide" title="Save the browser as an image, a spreadsheet, a methods text or a file for an AI assistant">Export &#9662;</button>
             <button id="clbExportImageBtn" class="btn btn-outline btn-sm mobile-hide" style="display:none;" title="Capture the Cell Line Browser as an image (PNG / TIFF / PDF / PowerPoint)">Export image...</button>
@@ -12560,6 +12567,7 @@
                 <option value="xist">Sort: XIST expression</option>
                 <option value="medium">Sort: Culture medium</option>
                 <option value="origin">Sort: Primary or metastasis</option>
+                <option value="growth">Sort: Growth in culture (adherent / suspension)</option>
                 <option value="pubs">Sort: Literature use (papers)</option>
               </select>
               <button id="clbSortDir" title="Switch the sort direction" class="btn btn-outline btn-sm" style="width:32px;">&#x25B2;</button>
@@ -13072,7 +13080,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v93_9"></script>
+    <script src="app.js?v=v93_10"></script>
     <script src="tour.js?v=v92_58"></script>
     <script id="usageTraceScript" src="trace.js?v=1"></script>
 </body>
