@@ -3212,7 +3212,7 @@
     </script>
     <!-- End Matomo Code -->
 <!-- Anonymous visit statistics for the Wermeling lab tools: no cookies, no IP addresses stored -->
-    <script async src="stats.js?v=1" data-app="correlate" data-host="https://stats.wermelinglab.com"></script>
+    <script async src="stats.js?v=2" data-app="correlate" data-host="https://stats.wermelinglab.com"></script>
 </head>
 <body>
     <div class="loading-overlay" id="loadingOverlay">
@@ -3234,6 +3234,9 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.93.22 (2026-12-11)</strong></p><ul>
+                    <li>Send to Green Listed: only Green Listed's own addresses are accepted as a return target, and the new tab opens without a link back to this one</li>
+                </ul>
                 <p><strong>v.93.21 (2026-12-11)</strong></p><ul>
                     <li>Sequence viewer: a search match is drawn as one box</li>
                     <li>Page views are shown at the bottom of "1. Set Parameters"</li>
@@ -9655,7 +9658,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.21</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.22</a>
         </span>
     </div>
 
@@ -13143,7 +13146,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v93_21"></script>
+    <script src="app.js?v=v93_22"></script>
     <script src="tour.js?v=v92_58"></script>
     <script id="usageTraceScript" src="trace.js?v=1"></script>
 </body>
