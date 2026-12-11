@@ -67,7 +67,7 @@ ASSETS = ["network_example.svg", "scatter_example.svg", "tsc_pathway.svg",
           # DepMap release copy.
           "web_data/clb_banner.png", "web_data/correlate_logo.png",
           # The tour; tour_img/ is copied whole below (ASSET_DIRS).
-          "tour.js"]
+          "tour.js", "stats.js"]
 ASSET_DIRS = ["tour_img"]
 
 
