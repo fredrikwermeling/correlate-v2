@@ -14,13 +14,12 @@ blocks listed below, and `app.js` works without them.
 |---|---|---|
 | Gene set heatmap (Options, Other, and every Heatmap button) | Niche; kept to V2 | `#heatmapModal` and its buttons are removed; `_hasHeatmap()` in `app.js` hides the rest |
 | Threshold scan (Options, Other) | Niche; kept to V2 | `#cutoffModal` and its button are removed |
-| The "Correlate on: gene effect / mRNA" choice | V1 always correlates on gene effect | `#basisParams` is replaced by a line that says so |
 | Version badge and changelog | V1 is deployed by work IT at its own pace | removed |
 | "extended version" tagline, the name "Correlate V2" | V1 is named plain "Correlate" | replaced |
 | Usage trace (`trace.js`) | Development aid | script tag removed, file not copied |
 
-Everything else is the same in both, including PCA / UMAP, gates, Mutation analysis, the Cell Line
-Browser and the Gene Browser.
+Everything else is the same in both, including the choice to correlate on gene effect or mRNA,
+PCA / UMAP, gates, Mutation analysis, the Cell Line Browser and the Gene Browser.
 
 `python3 scripts/build_v1.py --check` reports what would be removed without writing anything.
 

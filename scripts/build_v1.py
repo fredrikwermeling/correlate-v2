@@ -7,8 +7,7 @@ extended-build features, minus the version badge / changelog, minus the
 "extended version" tagline, and named plain "Correlate".
 
 app.js is copied verbatim: every removable feature degrades safely when its
-markup is absent (the UMAP wiring is gated on #clbUmapSection, the analysis
-basis falls back to gene effect when the radios are missing).
+markup is absent.
 
 Usage:  python3 scripts/build_v1.py [--check]
         --check only reports what would be removed.
@@ -26,7 +25,6 @@ V1 = "/Users/fredrikwermeling/Documents/correlate app feb 2026 (färdig)/correla
 # id -> human name, for the contiguous <div id=...> blocks that come out
 REMOVE_DIVS = [
     ("changelogModal", "changelog modal"),
-    ("basisParams", "expression basis toggle"),
     ("heatmapModal", "gene set heatmap"),
     ("cutoffModal", "threshold scan"),
 ]
@@ -48,17 +46,8 @@ REMOVE_SPANS = [
 ]
 
 # What replaces a removed block, where cutting it clean would hide a fact
-# the reader still needs. V1 always correlates on gene effect, and with the
-# choice gone nothing on the page said so.
-REPLACE_WITH = {
-    "basisParams": (
-        '                    <div class="form-group">\n'
-        '                        <label class="form-label" style="font-weight:400; color:#6b7280;">'
-        'Correlates on: gene effect <span style="font-size:10px; color:#9ca3af;">'
-        '(CRISPR knockout, DepMap 26Q1)</span></label>\n'
-        '                    </div>\n'
-    ),
-}
+# the reader still needs.
+REPLACE_WITH = {}
 
 ASSETS = ["network_example.svg", "scatter_example.svg", "tsc_pathway.svg",
           "favicon-32x32.png", "favicon.ico",
