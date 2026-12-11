@@ -1902,9 +1902,9 @@
         #gbSeqModal .sq-spc.sq-spc-l.sq-spc-r { box-shadow:inset 0 1.5px 0 #2563eb, inset 0 -1.5px 0 #2563eb, inset 1.5px 0 0 #2563eb, inset -1.5px 0 0 #2563eb; }
         #gbSeqModal .sq-pam { background:#fed7aa; color:#7c2d12; font-weight:700; }
         #gbSeqModal .sq-cutm { display:inline-block; width:0; height:18px; border-left:2px solid #dc2626; vertical-align:-4px; }
-        #gbSeqModal .sq-mut { position:relative; color:#b91c1c; font-weight:700; }
-        #gbSeqModal .sq-mut::before { content:'*'; position:absolute; left:0; right:0; top:-5px; height:10px; overflow:visible; text-align:center; color:#dc2626; font-weight:800; font-size:12px; line-height:10px; }
-        #gbSeqModal .sq-mutk { color:#b91c1c; font-weight:700; background:#fef2f2; }
+        #gbSeqModal .sq-mut { position:relative; color:#a21caf; font-weight:700; }
+        #gbSeqModal .sq-mut::before { content:'\25C6'; position:absolute; left:0; right:0; top:-6px; height:10px; overflow:visible; text-align:center; color:#c026d3; font-size:7px; line-height:10px; }
+        #gbSeqModal .sq-mutk { color:#a21caf; font-weight:700; background:#fdf4ff; }
         /* Exon junctions and the 10-base gaps were heavy enough to crowd the sequence: lighter lines, narrower gaps. */
         /* Exon bars take no width, and each 10-base gap is the same fixed padding, so every 10-base block starts in the same column on every line. */
         #gbSeqModal .sq-jn { position:relative; }
@@ -1918,7 +1918,7 @@
         #gbSeqModal .sq-card.sq-shot .sq-scroll { flex:0 0 auto; min-height:0; }
         #gbSeqModal .sq-prot { height:150px; overflow-y:auto; font-family:ui-monospace, Menlo, Consolas, monospace; font-size:12.5px; }
         #gbSeqModal .sq-pl { height:26px; line-height:26px; white-space:nowrap; display:flex; }
-        #gbSeqModal .sq-protwrap .sq-mut::before { top:-3px; }
+        #gbSeqModal .sq-protwrap .sq-mut::before { top:-4px; }
         #gbSeqModal .sq-aa { display:inline-block; width:24px; text-align:center; color:#1f3d12; position:relative; }
         #gbSeqModal .sq-aa.sq-stop { color:#b91c1c; font-weight:700; }
         #gbSeqModal.sq-twin .sq-scroll { height:calc(100vh - 430px); min-height:150px; }
@@ -3234,6 +3234,9 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.93.27 (2026-12-11)</strong></p><ul>
+                    <li><b>Sequence viewer: select several residues in the protein.</b> Drag over residues, or Shift-click, and their codons are shown in the DNA above. The protein line states the number of amino acids. Marks are now a ◆ in their own color, so they no longer look like the stop codon.</li>
+                </ul>
                 <p><strong>v.93.26 (2026-12-11)</strong></p><ul>
                     <li>Dimensionality reduction: two new gene sets in the Genes menu, HLA genes and Antigen presentation</li>
                 </ul>
@@ -9673,7 +9676,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.26</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.27</a>
         </span>
     </div>
 
@@ -13161,7 +13164,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v93_26"></script>
+    <script src="app.js?v=v93_27"></script>
     <script src="tour.js?v=v92_58"></script>
     <script id="usageTraceScript" src="trace.js?v=1"></script>
 </body>
