@@ -1,7 +1,6 @@
 # Methods: viral RNA in the CCLE cell lines
 
-Methods text and the parameter record behind it. Numbers marked **[pending]** are filled in when
-the full-depth run has completed.
+Methods text and the parameter record behind it.
 
 ## Data source
 
@@ -19,11 +18,12 @@ mapped to the human genome (9 to 15% of a file in the four files inspected). The
 block was located by a binary search over BGZF blocks using HTTP range requests, so that only the
 block itself is downloaded (`virus_scan.py`).
 
-- **Sampled screen (the data in the app since v.91.65).** The last 25 MB of each file were read,
-  about 330,000 unmapped reads per cell line. This finds strongly expressed viruses; a weak signal
-  can be missed.
-- **Full-depth screen.** Every read of the unmapped block, about 1.2 TB over all files.
-  **[pending]**
+- **Full-depth screen (the data in the app).** Every read of the unmapped block: 1.25 TB over
+  the 719 files, 16.7 billion unmapped reads in total, a median of 19.6 million per cell line.
+- **Sampled screen (the data in the app before the full-depth screen).** The last 25 MB of each
+  file, about 330,000 unmapped reads per cell line. It found the strongly expressed viruses; every
+  detection it made was also made at full depth, except six low detections that fell under the
+  raised RPM limit (see Calls).
 
 Unmapped reads whose mate mapped are stored among the mapped reads and were not examined; some
 reads spanning a virus integration site are among them.
@@ -60,12 +60,19 @@ Per cell line and virus the scan records:
 
 ## Calls
 
-A virus is called **detected** with at least 5 reads, at least 10 RPM and breadth of 0.2 or more.
-Detections are graded by RPM: strong (1,000 or more), moderate (300 or more) and low. The grades
-come from the sampled screen: established infections lie far above 1,000 RPM (22Rv1, XMRV: about
-350,000), while cell lines sequenced alongside a strong producer show a continuous haze of 10 to
-250 RPM of the same virus, consistent with carry-over between libraries on a sequencing run. A low
-detection is therefore not evidence of infection by itself.
+A virus is called **detected** with at least 5 reads, at least 20 RPM and breadth of 0.2 or more.
+Detections are graded by RPM: strong (1,000 or more), moderate (300 or more) and low. Established
+infections lie far above 1,000 RPM (22Rv1, XMRV: about 310,000), while cell lines sequenced
+alongside a strong producer show a continuous haze of up to about 250 RPM of the same virus,
+consistent with carry-over between libraries on a sequencing run. A low detection is therefore
+not evidence of infection by itself.
+
+The RPM limit was 10 in the sampled screen, where the 5-read minimum was the effective limit
+(the weakest detection had 8 reads, 24 RPM). At full depth 5 reads are always reached, and a
+limit of 10 RPM added 144 low detections, nine in ten of them between 10 and 22 RPM and nearly
+all XMRV, MLV or HTLV-1, the three viruses with the strongest producers in the collection. The
+limit was therefore set to 20 RPM. With it the full-depth screen gives 239 detections in 210 cell
+lines: 51 strong, 7 moderate and 181 low.
 
 ## Gene-level estimates
 
@@ -81,13 +88,16 @@ reads.
 **Controls.** Five cell lines are scanned before any larger run (`verify_controls.py`): Raji and
 NAMALWA (Epstein-Barr virus), PLC/PRF/5 (hepatitis B virus) and MJ (HTLV-1) must be detected, and
 RT4 must be negative for those three. In the sampled screen: Raji 309 reads (breadth 0.52),
-NAMALWA 138 (0.28), PLC/PRF/5 848 (0.44), MJ 37,079 (1.00), RT4 none.
+NAMALWA 138 (0.28), PLC/PRF/5 848 (0.44), MJ 37,079 (1.00), RT4 none. At full depth: Raji 23,225
+(0.90), NAMALWA 9,107 (0.90), PLC/PRF/5 98,765 (0.98), MJ 4,326,616 (1.00); RT4 18 Epstein-Barr
+virus reads (1 RPM, not detected) and none of the other two.
 
-**Agreement with Cellosaurus virus records** (Bairoch A. J Biomol Tech 2018;29:25-38), sampled
-screen: all 8 cell lines recorded as Epstein-Barr virus transformed were detected; HTLV-1 was
-strong in MJ and C8166; HPV16 was strong in SiHa; hepatitis B virus was detected in 4 of 11
-recorded cell lines with the genotype D reference. XMRV was strong in 18 cell lines, among them
-the known producers 22Rv1 and VCaP, while PC-3, DU 145 and LNCaP had 0 to 6 reads. Gene-level
+**Agreement with Cellosaurus virus records** (Bairoch A. J Biomol Tech 2018;29:25-38): all 8
+cell lines recorded as Epstein-Barr virus transformed were detected in both screens; HTLV-1 was
+strong in MJ and C8166; HPV16 was strong in SiHa. Hepatitis B virus was detected in 4 cell lines
+in the sampled screen (genotype D reference) and in 7 at full depth with the added genotypes.
+XMRV was strong in 21 cell lines at full depth, among them the known producers 22Rv1 and VCaP,
+while PC-3, DU 145 and LNCaP stayed undetected (0 to 150 reads, under 13 RPM). Gene-level
 patterns were as expected for known biology: E6/E7 high and L1/L2 near zero in SiHa, and
 latency genes (EBNA, LMP-1) leading in Epstein-Barr virus positive lines.
 

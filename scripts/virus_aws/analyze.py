@@ -15,7 +15,7 @@ import sys
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MIN_RPM, MIN_BREADTH, MIN_READS = 10, 0.2, 5
+MIN_RPM, MIN_BREADTH, MIN_READS = 20, 0.2, 5
 
 
 def main():

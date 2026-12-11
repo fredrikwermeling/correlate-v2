@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="data-version" content="3d943a7662">
+    <meta name="data-version" content="f65641a74c">
     <title>Correlate V2</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -3234,6 +3234,10 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.93.23 (2026-12-11)</strong></p><ul>
+                    <li>Viral RNA: every unmapped read of each cell line is now checked (about 20 million per cell line, before a sample of 330,000). New strong detections: KYSE-70 (MLV) and 143B (XMRV); hepatitis B is found in 7 cell lines with added genotype references</li>
+                    <li>Viral RNA: a detection needs at least 20 reads per million unmapped reads (before 10), as the deeper data picks up more carry-over between samples</li>
+                </ul>
                 <p><strong>v.93.22 (2026-12-11)</strong></p><ul>
                     <li>Send to Green Listed: only Green Listed's own addresses are accepted as a return target, and the new tab opens without a link back to this one</li>
                 </ul>
@@ -9658,7 +9662,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.22</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.23</a>
         </span>
     </div>
 
@@ -13146,7 +13150,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v93_22"></script>
+    <script src="app.js?v=v93_23"></script>
     <script src="tour.js?v=v92_58"></script>
     <script id="usageTraceScript" src="trace.js?v=1"></script>
 </body>
