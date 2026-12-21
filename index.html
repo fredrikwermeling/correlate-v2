@@ -3236,6 +3236,10 @@
                 <button onclick="this.closest('#changelogModal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
             </div>
             <div style="font-size:12px; line-height:1.6; color:#374151;">
+                <p><strong>v.93.35 (2026-12-21)</strong></p><ul>
+                    <li>Cell Line Browser: the cell line card opens again for cell lines without a Cellosaurus warning (broken in v.93.34).</li>
+                    <li>Exported images: empty boxes show their gray hint text (Search cell lines, Fusion gene and so on), as on screen.</li>
+                </ul>
                 <p><strong>v.93.34 (2026-12-18)</strong></p><ul>
                     <li>Cell line card: the Cellosaurus warning is two lines instead of a large box (hover it for the Cellosaurus note), a Growth row shows adherent or suspension, and reduced Class-I antigen presentation is no longer bold.</li>
                 </ul>
@@ -9699,7 +9703,7 @@
             </span>
             <!-- Positioned off the row's right end (see #versionBadge CSS), so
                  it sits next to YouTube without moving the centered links. -->
-            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.34</a>
+            <a href="#" id="versionBadge" onclick="event.preventDefault();document.getElementById('changelogModal').style.display='flex'" style="font-family:monospace; font-size:11px; background:#f3f4f6; padding:2px 8px; border-radius:10px; color:#6b7280; border:1px solid #d1d5db; font-weight:400;">v.93.35</a>
         </span>
     </div>
 
@@ -13187,7 +13191,7 @@
       </div>
     </div>
 
-    <script src="app.js?v=v93_34"></script>
+    <script src="app.js?v=v93_35"></script>
     <script src="tour.js?v=v92_58"></script>
     <script id="usageTraceScript" src="trace.js?v=1"></script>
 </body>

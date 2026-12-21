@@ -35362,8 +35362,11 @@ ${filterText ? `<text x="${this._netBannerPos ? this._netBannerPos.x : width / 2
             const cs = getComputedStyle(el);
             const just = cs.textAlign === 'center' ? 'center' : cs.textAlign === 'right' ? 'flex-end' : 'flex-start';
             const padX = cs.textAlign === 'center' ? '0px' : (cs.paddingRight || '2px');
+            // An empty box shows its placeholder on screen, so the image does too.
+            const ph = !el.value && el.placeholder;
             return {
-                value: el.value,
+                value: el.value || el.placeholder || '',
+                ph: ph ? (getComputedStyle(el, '::placeholder').color || '#9ca3af') : null,
                 css: `box-sizing:border-box;width:${el.offsetWidth}px;height:${el.offsetHeight}px;`
                     + `border:1px solid ${cs.borderTopColor};border-radius:${cs.borderTopLeftRadius};`
                     + `background:${cs.backgroundColor};color:${cs.color};font-family:${cs.fontFamily};`
@@ -35428,7 +35431,7 @@ ${filterText ? `<text x="${this._netBannerPos ? this._netBannerPos.x : width / 2
                         if (!snap || !el.parentNode) return;
                         const div = clonedDoc.createElement('div');
                         div.textContent = snap.value;
-                        div.setAttribute('style', snap.css);
+                        div.setAttribute('style', snap.css + (snap.ph ? `color:${snap.ph};` : ''));
                         el.parentNode.replaceChild(div, el);
                     });
                     // Selects: line-height = content height so the value centers.
@@ -41029,7 +41032,7 @@ ${filterText ? `<text x="${this._netBannerPos ? this._netBannerPos.x : width / 2
         // every number below it is about something else.
         const prob = this._problemFlag(cellLineId);
         const quiet = !!prob?.settled;
-        const lead = quiet ? this._problemPlain(prob)
+        const lead = !prob ? '' : quiet ? this._problemPlain(prob)
             : (prob.kind === 'identity' ? 'Reported as incorrectly labeled or cross-contaminated.' : 'The recorded cancer type has been disputed.');
         const warn = prob ? `<div style="margin-bottom:6px; padding:4px 8px; ${quiet
                 ? 'background:#f9fafb; border:1px solid #e5e7eb; border-left:3px solid #9ca3af; color:#4b5563;'
